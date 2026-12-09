@@ -1,456 +1,311 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>YouTube Intel Studio — Lead Intelligence for Brands & Creators</title>
-  <meta name="description" content="Verified YouTube channel leads, emails, and signals. Updated weekly. Used by brands, agencies, and creators.">
-  <meta name="theme-color" content="#0d0d12">
-  
-  <!-- GOOGLE ADS & GA4 (Replace AW-XXXXXXXXXX with your ID) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'AW-XXXXXXXXXX');
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Intel Studio — Lead Intelligence</title>
+<meta name="description" content="Verified YouTube channel leads, emails, and signals. Updated weekly.">
+<meta name="theme-color" content="#0d0d12">
 
-  <!-- META PIXEL (Replace YOUR_PIXEL_ID) -->
-  <script>
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', 'YOUR_PIXEL_ID');
-    fbq('track', 'PageView');
-  </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXXX"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'AW-XXXXXXXXXX');
+</script>
 
-  <style>
-    :root { --bg: #0d0d12; --card: #1a1a24; --card-hover: #22222e; --border: #2a2a3a; --text: #e0e0e0; --muted: #a0a0b0; --accent: #8a2be2; --accent-hover: #9d4edd; --accent-glow: rgba(138,43,226,0.3); --success: #00d084; --warn: #ffb347; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-    
-    /* NAV */
-    nav { position: sticky; top: 0; z-index: 100; background: rgba(13,13,18,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
-    .nav-logo { font-weight: bold; color: var(--accent); font-size: 1.1rem; }
-    .nav-cta { background: var(--accent); color: white; padding: 0.5rem 1rem; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 600; }
-    
-    /* HERO */
-    .hero { padding: 4rem 1.5rem 3rem; text-align: center; background: radial-gradient(ellipse at top, rgba(138,43,226,0.15) 0%, transparent 60%); }
-    .hero h1 { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 800; line-height: 1.1; margin-bottom: 1rem; background: linear-gradient(135deg, #fff 0%, #8a2be2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .hero p { font-size: 1.2rem; color: var(--muted); max-width: 600px; margin: 0 auto 2rem; }
-    .hero-cta { display: inline-block; background: var(--accent); color: white; padding: 1rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 1.1rem; box-shadow: 0 4px 20px var(--accent-glow); transition: transform 0.2s; }
-    .hero-cta:hover { transform: translateY(-2px); }
-    .hero-trust { margin-top: 2rem; font-size: 0.9rem; color: var(--muted); }
-    .hero-trust span { color: var(--success); font-weight: 600; }
-    
-    /* STATS BAR */
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 2rem 1.5rem; max-width: 800px; margin: 0 auto; }
-    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem 1rem; text-align: center; }
-    .stat-num { font-size: 2rem; font-weight: 800; color: var(--accent); display: block; }
-    .stat-label { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
-    
-    /* SECTIONS */
-    section { padding: 3rem 1.5rem; max-width: 1100px; margin: 0 auto; }
-    .section-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem; }
-    .section-sub { color: var(--muted); margin-bottom: 2rem; font-size: 1.05rem; }
-    
-    /* TIER CARDS */
-    .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
-    .tier { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; position: relative; transition: all 0.3s; }
-    .tier:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 8px 30px var(--accent-glow); }
-    .tier.featured { border-color: var(--accent); background: linear-gradient(135deg, var(--card) 0%, rgba(138,43,226,0.08) 100%); }
-    .tier.featured::before { content: 'MOST POPULAR'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; letter-spacing: 1px; }
-    .tier-name { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
-    .tier-price { font-size: 2.5rem; font-weight: 800; color: var(--accent); margin: 1rem 0; }
-    .tier-price span { font-size: 1rem; color: var(--muted); font-weight: 400; }
-    .tier-features { list-style: none; margin: 1.5rem 0; }
-    .tier-features li { padding: 0.5rem 0; color: var(--muted); font-size: 0.95rem; display: flex; align-items: flex-start; gap: 0.5rem; }
-    .tier-features li::before { content: '✓'; color: var(--success); font-weight: bold; flex-shrink: 0; }
-    .tier-btn { display: block; width: 100%; background: var(--accent); color: white; padding: 1rem; border-radius: 8px; text-align: center; text-decoration: none; font-weight: 700; font-size: 1rem; transition: background 0.2s; border: none; cursor: pointer; }
-    .tier-btn:hover { background: var(--accent-hover); }
-    .tier-btn:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; }
-    .tier-btn.outline { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
-    .tier-btn.outline:hover { background: var(--accent); color: white; }
-    
-    /* SAMPLE TABLES */
-    .sample-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; overflow: hidden; }
-    .sample-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
-    .sample-header h3 { font-size: 1.2rem; }
-    .sample-badge { background: rgba(138,43,226,0.15); color: var(--accent); padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th { text-align: left; padding: 0.75rem; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--border); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
-    td { padding: 0.75rem; border-bottom: 1px solid var(--border); }
-    tr:last-child td { border-bottom: none; }
-    .blur-cell { filter: blur(4px); user-select: none; }
-    .locked-overlay { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.95rem; }
-    .locked-overlay strong { color: var(--accent); }
-    
-    /* UNLOCK SECTION */
-    .unlock-card { background: linear-gradient(135deg, rgba(138,43,226,0.1) 0%, var(--card) 100%); border: 2px solid var(--accent); border-radius: 16px; padding: 2.5rem 1.5rem; text-align: center; }
-    .unlock-card h2 { font-size: 1.8rem; margin-bottom: 0.5rem; }
-    .unlock-card p { color: var(--muted); margin-bottom: 1.5rem; }
-    .unlock-form { display: flex; gap: 0.75rem; max-width: 500px; margin: 0 auto; flex-wrap: wrap; }
-    .unlock-form input { flex: 1; min-width: 200px; padding: 1rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 1rem; }
-    .unlock-form input:focus { outline: none; border-color: var(--accent); }
-    .unlock-form button { padding: 1rem 2rem; border-radius: 8px; background: var(--accent); color: white; border: none; font-weight: 700; font-size: 1rem; cursor: pointer; }
-    .unlock-form button:hover { background: var(--accent-hover); }
-    
-    /* FAQ */
-    .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin-bottom: 1rem; }
-    .faq-item h4 { font-size: 1.05rem; margin-bottom: 0.5rem; color: var(--text); }
-    .faq-item p { color: var(--muted); font-size: 0.95rem; }
-    
-    /* FOOTER */
-    footer { text-align: center; padding: 2rem 1.5rem; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 3rem; }
-    footer a { color: var(--accent); text-decoration: none; }
-    
-    /* LOADING */
-    .loading { text-align: center; padding: 2rem; color: var(--muted); }
-    .spinner { display: inline-block; width: 24px; height: 24px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    
-    /* TOAST */
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--card); border: 1px solid var(--border); padding: 1rem 1.5rem; border-radius: 8px; z-index: 1000; box-shadow: 0 4px 20px rgba(0,0,0,0.5); max-width: 90%; }
-    .toast.ok { border-color: var(--success); }
-    .toast.err { border-color: #ff4444; }
-    
-    @media (max-width: 600px) {
-      .hero { padding: 3rem 1rem 2rem; }
-      .stats { grid-template-columns: 1fr; gap: 0.75rem; }
-      .stat { padding: 1rem; }
-      .stat-num { font-size: 1.5rem; }
-      section { padding: 2rem 1rem; }
-      .tier { padding: 1.5rem; }
-      .unlock-form { flex-direction: column; }
-      .unlock-form input, .unlock-form button { width: 100%; }
-    }
-  </style>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', 'YOUR_PIXEL_ID');
+fbq('track', 'PageView');
+</script>
+
+<style>
+:root{--bg:#0d0d12;--card:#1a1a24;--border:#2a2a3a;--text:#e0e0e0;--muted:#a0a0b0;--accent:#8a2be2;--accent-hover:#9d4edd;--glow:rgba(138,43,226,0.3);--success:#00d084}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+nav{position:sticky;top:0;z-index:100;background:rgba(13,13,18,0.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:1rem;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{font-weight:bold;color:var(--accent);font-size:1.1rem}
+.nav-cta{background:var(--accent);color:white;padding:0.5rem 1rem;border-radius:6px;text-decoration:none;font-size:0.9rem;font-weight:600}
+.hero{padding:4rem 1.5rem 3rem;text-align:center;background:radial-gradient(ellipse at top,rgba(138,43,226,0.15) 0%,transparent 60%)}
+.hero h1{font-size:clamp(2rem,6vw,3.5rem);font-weight:800;line-height:1.1;margin-bottom:1rem;background:linear-gradient(135deg,#fff 0%,#8a2be2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.2rem;color:var(--muted);max-width:600px;margin:0 auto 2rem}
+.hero-cta{display:inline-block;background:var(--accent);color:white;padding:1rem 2rem;border-radius:8px;text-decoration:none;font-weight:700;font-size:1.1rem;box-shadow:0 4px 20px var(--glow)}
+.hero-trust{margin-top:2rem;font-size:0.9rem;color:var(--muted)}
+.hero-trust span{color:var(--success);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:2rem 1.5rem;max-width:800px;margin:0 auto}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem 1rem;text-align:center}
+.stat-num{font-size:2rem;font-weight:800;color:var(--accent);display:block}
+.stat-label{font-size:0.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px}
+section{padding:3rem 1.5rem;max-width:1100px;margin:0 auto}
+.section-title{font-size:1.8rem;font-weight:700;margin-bottom:0.5rem}
+.section-sub{color:var(--muted);margin-bottom:2rem;font-size:1.05rem}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.tier{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;transition:all 0.3s}
+.tier:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 8px 30px var(--glow)}
+.tier.featured{border-color:var(--accent)}
+.tier.featured::before{content:'MOST POPULAR';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:white;padding:4px 12px;border-radius:20px;font-size:0.7rem;font-weight:700}
+.tier-name{font-size:1.3rem;font-weight:700;margin-bottom:0.5rem}
+.tier-price{font-size:2.5rem;font-weight:800;color:var(--accent);margin:1rem 0}
+.tier-price span{font-size:1rem;color:var(--muted);font-weight:400}
+.tier-features{list-style:none;margin:1.5rem 0}
+.tier-features li{padding:0.5rem 0;color:var(--muted);font-size:0.95rem}
+.tier-features li::before{content:'✓';color:var(--success);font-weight:bold;margin-right:0.5rem}
+.tier-btn{display:block;width:100%;background:var(--accent);color:white;padding:1rem;border-radius:8px;text-align:center;text-decoration:none;font-weight:700;font-size:1rem;border:none;cursor:pointer}
+.tier-btn.outline{background:transparent;border:2px solid var(--accent);color:var(--accent)}
+.sample-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;overflow:hidden}
+.sample-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem}
+.sample-header h3{font-size:1.2rem}
+.sample-badge{background:rgba(138,43,226,0.15);color:var(--accent);padding:4px 10px;border-radius:20px;font-size:0.8rem;font-weight:600}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:0.9rem}
+th{text-align:left;padding:0.75rem;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);font-size:0.8rem;text-transform:uppercase}
+td{padding:0.75rem;border-bottom:1px solid var(--border)}
+.blur-cell{filter:blur(4px);user-select:none}
+.locked-overlay{text-align:center;padding:2rem;color:var(--muted)}
+.locked-overlay strong{color:var(--accent)}
+.unlock-card{background:linear-gradient(135deg,rgba(138,43,226,0.1) 0%,var(--card) 100%);border:2px solid var(--accent);border-radius:16px;padding:2.5rem 1.5rem;text-align:center}
+.unlock-card h2{font-size:1.8rem;margin-bottom:0.5rem}
+.unlock-card p{color:var(--muted);margin-bottom:1.5rem}
+.unlock-form{display:flex;gap:0.75rem;max-width:500px;margin:0 auto;flex-wrap:wrap}
+.unlock-form input{flex:1;min-width:200px;padding:1rem;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:1rem}
+.unlock-form button{padding:1rem 2rem;border-radius:8px;background:var(--accent);color:white;border:none;font-weight:700;font-size:1rem;cursor:pointer}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin-bottom:1rem}
+.faq-item h4{font-size:1.05rem;margin-bottom:0.5rem}
+.faq-item p{color:var(--muted);font-size:0.95rem}
+footer{text-align:center;padding:2rem 1.5rem;color:var(--muted);font-size:0.85rem;border-top:1px solid var(--border);margin-top:3rem}
+.loading{text-align:center;padding:2rem;color:var(--muted)}
+.spinner{display:inline-block;width:24px;height:24px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--border);padding:1rem 1.5rem;border-radius:8px;z-index:1000;box-shadow:0 4px 20px rgba(0,0,0,0.5)}
+.toast.ok{border-color:var(--success)}
+.toast.err{border-color:#ff4444}
+@media(max-width:600px){.stats{grid-template-columns:1fr}.hero{padding:3rem 1rem 2rem}section{padding:2rem 1rem}.tier{padding:1.5rem}.unlock-form{flex-direction:column}.unlock-form input,.unlock-form button{width:100%}}
+</style>
 </head>
 <body>
 
-  <nav>
-    <div class="nav-logo">📺 YouTube Intel Studio</div>
-    <a href="#tiers" class="nav-cta">View Tiers</a>
-  </nav>
+<nav>
+<div class="nav-logo">📺 YouTube Intel Studio</div>
+<a href="#tiers" class="nav-cta">View Tiers</a>
+</nav>
 
-  <!-- HERO -->
-  <section class="hero">
-    <h1 id="heroTitle">YouTube Lead Intelligence</h1>
-    <p id="heroTagline">Verified channels, emails, and signals — updated weekly. Used by brands, agencies, and creators to find their next partnership.</p>
-    <a href="#tiers" class="hero-cta">See Pricing →</a>
-    <div class="hero-trust">
-      <span id="trustCount">0</span> leads · <span id="trustVideos">0</span> videos · Updated this week
-    </div>
-  </section>
+<section class="hero">
+<h1 id="heroTitle">YouTube Lead Intelligence</h1>
+<p id="heroTagline">Verified channels, emails, and signals — updated weekly. Used by brands, agencies, and creators to find their next partnership.</p>
+<a href="#tiers" class="hero-cta">See Pricing →</a>
+<div class="hero-trust"><span id="trustCount">0</span> leads · <span id="trustVideos">0</span> videos · Updated this week</div>
+</section>
 
-  <!-- STATS -->
-  <div class="stats">
-    <div class="stat"><span class="stat-num" id="statLeads">—</span><span class="stat-label">Verified Leads</span></div>
-    <div class="stat"><span class="stat-num" id="statVideos">—</span><span class="stat-label">Video Signals</span></div>
-    <div class="stat"><span class="stat-num" id="statNiches">—</span><span class="stat-label">Niches Covered</span></div>
-  </div>
+<div class="stats">
+<div class="stat"><span class="stat-num" id="statLeads">—</span><span class="stat-label">Verified Leads</span></div>
+<div class="stat"><span class="stat-num" id="statVideos">—</span><span class="stat-label">Video Signals</span></div>
+<div class="stat"><span class="stat-num" id="statNiches">—</span><span class="stat-label">Niches Covered</span></div>
+</div>
 
-  <!-- TIERS -->
-  <section id="tiers">
-    <h2 class="section-title">Choose Your Tier</h2>
-    <p class="section-sub">One-time purchase. Instant download. Lifetime updates for that batch.</p>
-    <div class="tiers" id="tiersContainer">
-      <div class="loading"><div class="spinner"></div><p>Loading tiers...</p></div>
-    </div>
-  </section>
+<section id="tiers">
+<h2 class="section-title">Choose Your Tier</h2>
+<p class="section-sub">One-time purchase. Instant download.</p>
+<div class="tiers" id="tiersContainer"><div class="loading"><div class="spinner"></div><p>Loading tiers...</p></div></div>
+</section>
 
-  <!-- SAMPLE LEADS -->
-  <section id="samples">
-    <h2 class="section-title">See What You Get</h2>
-    <p class="section-sub">First 10 rows — free preview. Full dataset unlocks with your tier.</p>
-    
-    <div class="sample-card">
-      <div class="sample-header">
-        <h3>📊 Sample Leads (T2)</h3>
-        <span class="sample-badge" id="leadsTotal">Loading...</span>
-      </div>
-      <div class="table-wrap" id="leadsTable">
-        <div class="loading"><div class="spinner"></div></div>
-      </div>
-    </div>
+<section id="samples">
+<h2 class="section-title">See What You Get</h2>
+<p class="section-sub">First 10 rows free. Full dataset unlocks with your tier.</p>
+<div class="sample-card">
+<div class="sample-header"><h3>📊 Sample Leads (T2)</h3><span class="sample-badge" id="leadsTotal">Loading...</span></div>
+<div class="table-wrap" id="leadsTable"><div class="loading"><div class="spinner"></div></div></div>
+</div>
+<div class="sample-card">
+<div class="sample-header"><h3>🎬 Sample Video Signals (T1)</h3><span class="sample-badge" id="videosTotal">Loading...</span></div>
+<div class="table-wrap" id="videosTable"><div class="loading"><div class="spinner"></div></div></div>
+</div>
+</section>
 
-    <div class="sample-card">
-      <div class="sample-header">
-        <h3>🎬 Sample Video Signals (T1)</h3>
-        <span class="sample-badge" id="videosTotal">Loading...</span>
-      </div>
-      <div class="table-wrap" id="videosTable">
-        <div class="loading"><div class="spinner"></div></div>
-      </div>
-    </div>
-  </section>
+<section>
+<div class="unlock-card">
+<h2>Already a Customer?</h2>
+<p>Enter your purchase email to unlock your tier.</p>
+<div class="unlock-form" id="unlockForm"></div>
+</div>
+</section>
 
-  <!-- UNLOCK -->
-  <section>
-    <div class="unlock-card">
-      <h2>Already a Customer?</h2>
-      <p>Enter your purchase email to unlock your tier and access your full reports.</p>
-      <div class="unlock-form" id="unlockForm">
-        <!-- Injected by script -->
-      </div>
-    </div>
-  </section>
+<section>
+<h2 class="section-title">Frequently Asked</h2>
+<div class="faq-item"><h4>How is the data collected?</h4><p>Fixed JavaScript rules scan public YouTube metadata. No AI, no external analysis service.</p></div>
+<div class="faq-item"><h4>How often is it updated?</h4><p>New batches pushed weekly. Each purchase includes lifetime access to that batch.</p></div>
+<div class="faq-item"><h4>What's the difference between tiers?</h4><p><strong>T1</strong> = Video signals. <strong>T2</strong> = Leads with emails. <strong>T3</strong> = Full bundle + SEO intel.</p></div>
+<div class="faq-item"><h4>Is this legal?</h4><p>All data sourced from public YouTube metadata. Compliant with platform ToS.</p></div>
+</section>
 
-  <!-- FAQ -->
-  <section>
-    <h2 class="section-title">Frequently Asked</h2>
-    <div class="faq-item">
-      <h4>How is the data collected?</h4>
-      <p>Fixed JavaScript rules scan public YouTube metadata. No AI, no external analysis service. All processing runs locally on verified sources.</p>
-    </div>
-    <div class="faq-item">
-      <h4>How often is it updated?</h4>
-      <p>New batches are pushed weekly. Each purchase includes lifetime access to that batch, with optional upgrade pricing for future batches.</p>
-    </div>
-    <div class="faq-item">
-      <h4>What's the difference between tiers?</h4>
-      <p><strong>T1</strong> = Video signals only. <strong>T2</strong> = Leads with verified emails. <strong>T3</strong> = Full bundle with drafts, SEO intel, and priority support.</p>
-    </div>
-    <div class="faq-item">
-      <h4>Is this legal?</h4>
-      <p>All data is sourced from public YouTube metadata. No scraping of private information. Compliant with platform ToS.</p>
-    </div>
-  </section>
+<footer>
+YouTube Intel Studio · Author: <strong>Olanrewaju Sodiq</strong><br>
+All analysis runs as fixed JavaScript rules on public data. No AI, no external analysis service.
+</footer>
 
-  <footer>
-    YouTube Intel Studio · Author: <strong>Olanrewaju Sodiq</strong><br>
-    All analysis runs as fixed JavaScript rules on public data. No AI, no external analysis service.<br>
-    <a href="#" onclick="logAdEvent('footer_click'); return false;">Contact</a> · <a href="#" onclick="logAdEvent('terms_click'); return false;">Terms</a>
-  </footer>
+<script>
+window.PREVIEW = {
+  config: {
+    bridge: 'https://script.google.com/macros/s/AKfycbyJVWozsPN1KcjSFT2oQql_viu1Gax4nxfVbp-f7Lt5OwyPfsv6GdcoYYdb3z-yK4btZA/exec'
+  }
+};
+</script>
 
-  <!-- CONFIG -->
-  <script>
-    window.PREVIEW = {
-      config: {
-        bridge: 'https://script.google.com/macros/s/AKfycbwIkRc4LK-Z_B1hcQbCpkIOSRlnNOokFs6E9D7bBL_yS41OuOuoBcRYODQYb-_ePcytCQ/exec'
-      }
-    };
-  </script>
+<script>
+(function(){
+var B = window.PREVIEW.config.bridge;
+var PUBLIC_LOG_SECRET = 'PUBLIC-LOG-ONLY-KEY';
+var STORE = {};
 
-  <!-- MAIN APP SCRIPT -->
-  <script>
-  (function(){
-    var B = window.PREVIEW.config.bridge;
-    if (!B || B.indexOf('PASTE_') === 0) {
-      document.body.innerHTML = '<div style="padding:3rem;text-align:center;color:#a0a0b0;">Site not configured. Contact admin.</div>';
-      return;
-    }
+function logEvent(name, details){
+try{fetch(B,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'log_event',secret:PUBLIC_LOG_SECRET,event_name:'public_'+name,details:details||''})}).catch(function(){});}catch(e){}
+}
+window.logAdEvent = function(name){logEvent('ad_'+name,name);};
 
-    var PUBLIC_LOG_SECRET = 'PUBLIC-LOG-ONLY-KEY';
-    var STORE = {}; // Holds storefront data
+function toast(msg,type){
+var t=document.createElement('div');t.className='toast '+(type||'');t.textContent=msg;document.body.appendChild(t);
+setTimeout(function(){t.style.opacity='0';t.style.transition='opacity 0.3s';},2500);
+setTimeout(function(){t.remove();},2800);
+}
 
-    // --- Analytics ---
-    function logEvent(name, details) {
-      try {
-        fetch(B, { method: 'POST', headers: {'Content-Type':'text/plain;charset=utf-8'},
-          body: JSON.stringify({action:'log_event', secret: PUBLIC_LOG_SECRET, event_name:'public_'+name, details: details||''})
-        }).catch(function(){});
-      } catch(e){}
-    }
-    window.logAdEvent = function(name) { logEvent('ad_'+name, name); };
+function jsonp(url){
+return new Promise(function(res,rej){
+var cb='cb'+Math.random().toString(36).slice(2,10);
+var s=document.createElement('script');
+var t=setTimeout(function(){cleanup();rej(new Error('timeout'));},10000);
+function cleanup(){clearTimeout(t);if(window[cb])window[cb]=function(){};s.remove();}
+window[cb]=function(d){cleanup();res(d);};
+s.onerror=function(){cleanup();rej(new Error('network'));};
+s.src=url+(url.indexOf('?')>-1?'&':'?')+'cb='+cb;
+document.head.appendChild(s);
+});
+}
 
-    // --- Toast ---
-    function toast(msg, type) {
-      var t = document.createElement('div');
-      t.className = 'toast ' + (type || '');
-      t.textContent = msg;
-      document.body.appendChild(t);
-      setTimeout(function(){ t.style.opacity='0'; t.style.transition='opacity 0.3s'; }, 2500);
-      setTimeout(function(){ t.remove(); }, 2800);
-    }
+function fmt(n){
+if(!n)return '0';n=parseInt(n);
+if(n>=1000000)return (n/1000000).toFixed(1)+'M';
+if(n>=1000)return (n/1000).toFixed(1)+'K';
+return n;
+}
 
-    // --- JSONP ---
-    function jsonp(url) {
-      return new Promise(function(res, rej) {
-        var cb = 'cb' + Math.random().toString(36).slice(2, 10);
-        var s = document.createElement('script');
-        var t = setTimeout(function(){ cleanup(); rej(new Error('timeout')); }, 10000);
-        function cleanup() { clearTimeout(t); if(window[cb]) window[cb] = function(){}; s.remove(); }
-        window[cb] = function(d) { cleanup(); res(d); };
-        s.onerror = function() { cleanup(); rej(new Error('network')); };
-        s.src = url + (url.indexOf('?')>-1?'&':'?') + 'cb=' + cb;
-        document.head.appendChild(s);
-      });
-    }
+function loadStorefront(){
+jsonp(B+'?action=get_storefront').then(function(cfg){
+STORE=cfg;
+document.getElementById('heroTitle').textContent=(cfg.brand||'YouTube Intel Studio')+' — Lead Intelligence';
+document.getElementById('heroTagline').textContent=cfg.tagline||'Verified channels, emails, and signals.';
+document.getElementById('trustCount').textContent=fmt(cfg.total_leads);
+document.getElementById('trustVideos').textContent=fmt(cfg.total_videos);
+document.getElementById('statLeads').textContent=fmt(cfg.total_leads);
+document.getElementById('statVideos').textContent=fmt(cfg.total_videos);
+renderTiers(cfg);
+logEvent('page_load','storefront loaded');
+}).catch(function(){
+document.getElementById('tiersContainer').innerHTML='<p style="text-align:center;color:#a0a0b0;">Unable to load tiers. Refresh.</p>';
+});
+}
 
-    // --- Format numbers ---
-    function fmt(n) {
-      if (!n) return '0';
-      n = parseInt(n);
-      if (n >= 1000000) return (n/1000000).toFixed(1) + 'M';
-      if (n >= 1000) return (n/1000).toFixed(1) + 'K';
-      return n;
-    }
+function renderTiers(cfg){
+var tiers=[
+{id:'t1',name:'T1 · Signals',price:cfg.t1_price||'$29',link:cfg.t1_link,features:['Clean video list','Channel intel & metadata','Niche categorization','Weekly batch updates','No emails included'],featured:false},
+{id:'t2',name:'T2 · Leads + Emails',price:cfg.t2_price||'$79',link:cfg.t2_link,features:['Everything in T1','Verified contact emails','Handle & channel data','Deduped & cleaned','Best for outreach'],featured:true},
+{id:'t3',name:'T3 · Full Bundle',price:cfg.t3_price||'$149',link:cfg.t3_link,features:['Everything in T1 + T2','Draft reports & rollups','SEO intelligence module','Priority support','Commercial license'],featured:false}
+];
+var html='';
+tiers.forEach(function(t){
+var btnClass=t.featured?'tier-btn':'tier-btn outline';
+var btnText=t.link?'Get '+t.name.split('·')[0].trim()+' →':'Coming Soon';
+var btnAttr=t.link?'href="'+t.link+'" target="_blank" rel="noopener"':'disabled';
+var onclick=t.link?'logEvent("tier_click_'+t.id+'",\''+t.name+'\')':'';
+html+='<div class="tier '+(t.featured?'featured':'')+'">';
+html+='<div class="tier-name">'+t.name+'</div>';
+html+='<div class="tier-price">'+t.price+' <span>one-time</span></div>';
+html+='<ul class="tier-features">';
+t.features.forEach(function(f){html+='<li>'+f+'</li>';});
+html+='</ul>';
+html+='<a '+btnAttr+' class="'+btnClass+'" onclick="'+onclick+'">'+btnText+'</a>';
+html+='</div>';
+});
+document.getElementById('tiersContainer').innerHTML=html;
+}
 
-    // --- Load Storefront ---
-    function loadStorefront() {
-      jsonp(B + '?action=get_storefront').then(function(cfg) {
-        STORE = cfg;
-        document.getElementById('heroTitle').textContent = (cfg.brand || 'YouTube Intel Studio') + ' — Lead Intelligence';
-        document.getElementById('heroTagline').textContent = cfg.tagline || 'Verified channels, emails, and signals.';
-        document.getElementById('trustCount').textContent = fmt(cfg.total_leads);
-        document.getElementById('trustVideos').textContent = fmt(cfg.total_videos);
-        document.getElementById('statLeads').textContent = fmt(cfg.total_leads);
-        document.getElementById('statVideos').textContent = fmt(cfg.total_videos);
-        
-        // Count unique niches from sample leads later
-        document.getElementById('statNiches').textContent = '—';
-        
-        renderTiers(cfg);
-        logEvent('page_load', 'storefront loaded');
-      }).catch(function() {
-        document.getElementById('tiersContainer').innerHTML = '<p style="text-align:center;color:#a0a0b0;">Unable to load tiers. Please refresh.</p>';
-      });
-    }
+function loadSampleLeads(){
+jsonp(B+'?action=get_sample_leads&n=10').then(function(res){
+document.getElementById('leadsTotal').textContent=res.total+' total';
+if(!res.leads.length){document.getElementById('leadsTable').innerHTML='<div class="locked-overlay">No leads published yet.</div>';return;}
+var html='<table><thead><tr><th>Channel</th><th>Handle</th><th>Niche</th><th>Subs</th></tr></thead><tbody>';
+res.leads.forEach(function(l,i){
+var blur=i>=7?' blur-cell':'';
+html+='<tr><td class="'+blur+'">'+(l.channel||'—')+'</td><td class="'+blur+'">'+(l.handle||'—')+'</td><td class="'+blur+'">'+(l.niche||'—')+'</td><td>'+(l.subs||'—')+'</td></tr>';
+});
+html+='</tbody></table>';
+html+='<div class="locked-overlay">🔒 Rows 8-'+res.total+' locked. <strong>Unlock with T2 or T3.</strong></div>';
+document.getElementById('leadsTable').innerHTML=html;
+var niches={};
+res.leads.forEach(function(l){if(l.niche)niches[l.niche]=1;});
+document.getElementById('statNiches').textContent=Object.keys(niches).length+'+';
+}).catch(function(){document.getElementById('leadsTable').innerHTML='<p style="color:#a0a0b0;text-align:center;">Unable to load.</p>';});
+}
 
-    // --- Render Tiers ---
-    function renderTiers(cfg) {
-      var tiers = [
-        { id:'t1', name:'T1 · Signals', price: cfg.t1_price||'$29', link: cfg.t1_link, features: ['Clean video list','Channel intel & metadata','Niche categorization','Weekly batch updates','No emails included'], featured: false },
-        { id:'t2', name:'T2 · Leads + Emails', price: cfg.t2_price||'$79', link: cfg.t2_link, features: ['Everything in T1','Verified contact emails','Handle & channel data','Deduped & cleaned','Best for outreach'], featured: true },
-        { id:'t3', name:'T3 · Full Bundle', price: cfg.t3_price||'$149', link: cfg.t3_link, features: ['Everything in T1 + T2','Draft reports & rollups','SEO intelligence module','Priority support','Commercial license'], featured: false }
-      ];
-      
-      var html = '';
-      tiers.forEach(function(t) {
-        var btnClass = t.featured ? 'tier-btn' : 'tier-btn outline';
-        var btnText = t.link ? 'Get ' + t.name.split('·')[0].trim() + ' →' : 'Coming Soon';
-        var btnAttr = t.link ? 'href="'+t.link+'" target="_blank" rel="noopener"' : 'disabled';
-        var onclick = t.link ? 'logEvent("tier_click_'+t.id+'", "'+t.name+'")' : '';
-        html += '<div class="tier ' + (t.featured?'featured':'') + '">';
-        html += '<div class="tier-name">' + t.name + '</div>';
-        html += '<div class="tier-price">' + t.price + ' <span>one-time</span></div>';
-        html += '<ul class="tier-features">';
-        t.features.forEach(function(f) { html += '<li>' + f + '</li>'; });
-        html += '</ul>';
-        html += '<a ' + btnAttr + ' class="' + btnClass + '" onclick="' + onclick + '">' + btnText + '</a>';
-        html += '</div>';
-      });
-      document.getElementById('tiersContainer').innerHTML = html;
-    }
+function loadSampleVideos(){
+jsonp(B+'?action=get_sample_videos&n=10').then(function(res){
+document.getElementById('videosTotal').textContent=res.total+' total';
+if(!res.videos.length){document.getElementById('videosTable').innerHTML='<div class="locked-overlay">No videos published yet.</div>';return;}
+var html='<table><thead><tr><th>Channel</th><th>Video</th><th>Views</th></tr></thead><tbody>';
+res.videos.forEach(function(v,i){
+var blur=i>=7?' blur-cell':'';
+html+='<tr><td class="'+blur+'">'+(v.channel||'—')+'</td><td class="'+blur+'">'+(v.video||'—')+'</td><td>'+(v.views||'—')+'</td></tr>';
+});
+html+='</tbody></table>';
+html+='<div class="locked-overlay">🔒 Rows 8-'+res.total+' locked. <strong>Unlock with T1 or higher.</strong></div>';
+document.getElementById('videosTable').innerHTML=html;
+}).catch(function(){document.getElementById('videosTable').innerHTML='<p style="color:#a0a0b0;text-align:center;">Unable to load.</p>';});
+}
 
-    // --- Load Sample Leads ---
-    function loadSampleLeads() {
-      jsonp(B + '?action=get_sample_leads&n=10').then(function(res) {
-        document.getElementById('leadsTotal').textContent = res.total + ' total';
-        if (!res.leads.length) {
-          document.getElementById('leadsTable').innerHTML = '<div class="locked-overlay">No leads published yet. Check back soon.</div>';
-          return;
-        }
-        var html = '<table><thead><tr><th>Channel</th><th>Handle</th><th>Niche</th><th>Subs</th></tr></thead><tbody>';
-        res.leads.forEach(function(l, i) {
-          // Blur last 3 rows to create "locked" teaser effect
-          var blur = i >= 7 ? ' blur-cell' : '';
-          html += '<tr><td class="'+blur+'">'+(l.channel||'—')+'</td><td class="'+blur+'">'+(l.handle||'—')+'</td><td class="'+blur+'">'+(l.niche||'—')+'</td><td>'+(l.subs||'—')+'</td></tr>';
-        });
-        html += '</tbody></table>';
-        html += '<div class="locked-overlay">🔒 Rows 8–' + res.total + ' locked. <strong>Unlock with T2 or T3.</strong></div>';
-        document.getElementById('leadsTable').innerHTML = html;
-        
-        // Count unique niches
-        var niches = {};
-        res.leads.forEach(function(l){ if(l.niche) niches[l.niche]=1; });
-        document.getElementById('statNiches').textContent = Object.keys(niches).length + '+';
-      }).catch(function() {
-        document.getElementById('leadsTable').innerHTML = '<p style="color:#a0a0b0;text-align:center;">Unable to load.</p>';
-      });
-    }
+function hashEmail(em){
+return crypto.subtle.digest('SHA-256',new TextEncoder().encode(em.trim().toLowerCase())).then(function(b){
+return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0');}).join('');
+});
+}
 
-    // --- Load Sample Videos ---
-    function loadSampleVideos() {
-      jsonp(B + '?action=get_sample_videos&n=10').then(function(res) {
-        document.getElementById('videosTotal').textContent = res.total + ' total';
-        if (!res.videos.length) {
-          document.getElementById('videosTable').innerHTML = '<div class="locked-overlay">No videos published yet.</div>';
-          return;
-        }
-        var html = '<table><thead><tr><th>Channel</th><th>Video</th><th>Views</th></tr></thead><tbody>';
-        res.videos.forEach(function(v, i) {
-          var blur = i >= 7 ? ' blur-cell' : '';
-          html += '<tr><td class="'+blur+'">'+(v.channel||'—')+'</td><td class="'+blur+'">'+(v.video||'—')+'</td><td>'+(v.views||'—')+'</td></tr>';
-        });
-        html += '</tbody></table>';
-        html += '<div class="locked-overlay">🔒 Rows 8–' + res.total + ' locked. <strong>Unlock with T1 or higher.</strong></div>';
-        document.getElementById('videosTable').innerHTML = html;
-      }).catch(function() {
-        document.getElementById('videosTable').innerHTML = '<p style="color:#a0a0b0;text-align:center;">Unable to load.</p>';
-      });
-    }
+function setupUnlock(){
+var form=document.getElementById('unlockForm');
+var em=document.createElement('input');
+em.type='email';em.placeholder='your-purchase@email.com';
+var btn=document.createElement('button');
+btn.textContent='Unlock Access';
+btn.onclick=function(){
+var v=em.value;
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){logEvent('unlock_fail_invalid',v);return toast('Enter a valid email','err');}
+btn.textContent='Checking...';btn.disabled=true;
+logEvent('unlock_attempt',v);
+hashEmail(v).then(function(h){return jsonp(B+'?action=tier&h='+h);}).then(function(r){
+btn.textContent='Unlock Access';btn.disabled=false;
+if(r&&r.tier>0){
+logEvent('unlock_success_tier'+r.tier,v);
+toast('🔓 Unlocked Tier '+r.tier,'ok');
+try{sessionStorage.setItem('ci_tier',String(r.tier));}catch(e){}
+setTimeout(function(){window.location.reload();},1500);
+}else{
+logEvent('unlock_fail_no_license',v);
+toast('No license found for this email.','err');
+}
+}).catch(function(){
+btn.textContent='Unlock Access';btn.disabled=false;
+logEvent('unlock_fail_network',v);
+toast('Lookup failed. Check connection.','err');
+});
+};
+form.appendChild(em);form.appendChild(btn);
+}
 
-    // --- Email Unlock ---
-    function hashEmail(em) {
-      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(em.trim().toLowerCase()))
-        .then(function(b) { return Array.prototype.map.call(new Uint8Array(b), function(x){ return x.toString(16).padStart(2,'0'); }).join(''); });
-    }
-    
-    function setupUnlock() {
-      var form = document.getElementById('unlockForm');
-      var em = document.createElement('input');
-      em.type = 'email';
-      em.placeholder = 'your-purchase@email.com';
-      var btn = document.createElement('button');
-      btn.textContent = 'Unlock Access';
-      btn.onclick = function() {
-        var v = em.value;
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
-          logEvent('unlock_fail_invalid', v);
-          return toast('Enter a valid email', 'err');
-        }
-        btn.textContent = 'Checking...';
-        btn.disabled = true;
-        logEvent('unlock_attempt', v);
-        hashEmail(v).then(function(h) {
-          return jsonp(B + '?action=tier&h=' + h);
-        }).then(function(r) {
-          btn.textContent = 'Unlock Access';
-          btn.disabled = false;
-          if (r && r.tier > 0) {
-            logEvent('unlock_success_tier' + r.tier, v);
-            toast('🔓 Unlocked Tier ' + r.tier + '. Refreshing...', 'ok');
-            try { sessionStorage.setItem('ci_tier', String(r.tier)); } catch(e){}
-            setTimeout(function(){ window.location.reload(); }, 1500);
-          } else {
-            logEvent('unlock_fail_no_license', v);
-            toast('No license found. Check your email or contact support.', 'err');
-          }
-        }).catch(function() {
-          btn.textContent = 'Unlock Access';
-          btn.disabled = false;
-          logEvent('unlock_fail_network', v);
-          toast('Lookup failed. Check connection.', 'err');
-        });
-      };
-      form.appendChild(em);
-      form.appendChild(btn);
-    }
-
-    // --- Track scroll to tiers (ad signal) ---
-    var tiersViewed = false;
-    window.addEventListener('scroll', function() {
-      if (!tiersViewed) {
-        var rect = document.getElementById('tiers').getBoundingClientRect();
-        if (rect.top < window.innerHeight && rect.bottom > 0) {
-          tiersViewed = true;
-          logEvent('tiers_viewed', 'user scrolled to pricing');
-          try { fbq('track', 'ViewContent', {content_type:'pricing'}); gtag('event','view_pricing'); } catch(e){}
-        }
-      }
-    });
-
-    // --- Init ---
-    loadStorefront();
-    loadSampleLeads();
-    loadSampleVideos();
-    setupUnlock();
-    logEvent('site_init', 'public portal loaded');
-  })();
-  </script>
+loadStorefront();
+loadSampleLeads();
+loadSampleVideos();
+setupUnlock();
+})();
+</script>
 
 </body>
-</html>
+</html>3
