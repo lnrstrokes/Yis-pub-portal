@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Intel Studio - Buyer Portal</title>
+  
+  <!-- GOOGLE ADS & ANALYTICS TAG (Replace AW-XXXXXXXXXX with your ID later) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-XXXXXXXXXX');
+  </script>
+
+  <!-- META PIXEL TAG (Replace YOUR_PIXEL_ID with your ID later) -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'YOUR_PIXEL_ID');
+    fbq('track', 'PageView');
+  </script>
+
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0d0d12; color: #e0e0e0; padding: 20px; margin: 0; line-height: 1.5; }
+    .container { max-width: 600px; margin: 0 auto; }
+    .card { background: #1a1a24; border: 1px solid #2a2a3a; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+    h1 { color: #8a2be2; font-size: 1.5rem; margin-bottom: 10px; }
+    h2 { color: #8a2be2; font-size: 1.2rem; margin-bottom: 15px; }
+    p { color: #a0a0b0; margin-bottom: 20px; }
+    .btn { background: #8a2be2; color: white; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; font-size: 1rem; font-weight: bold; }
+    .btn:active { background: #9d4edd; }
+    .pinrow { display: flex; gap: 10px; margin-top: 10px; }
+    input { padding: 12px; border-radius: 6px; border: 1px solid #2a2a3a; background: #0d0d12; color: white; flex: 1; font-size: 1rem; }
+    input:focus { outline: none; border-color: #8a2be2; }
+    footer { text-align: center; padding: 20px; color: #555; font-size: 0.8rem; border-top: 1px solid #2a2a3a; margin-top: 30px; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>YouTube Intel Studio</h1>
+    <p>Welcome to the buyer portal. Enter your purchase email below to unlock your tier and access your reports.</p>
+
+    <div class="card">
+      <h2>Unlock Your Access</h2>
+      <div class="pinrow">
+        <!-- The email unlock script will automatically inject the input and button here -->
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Free Preview</h2>
+      <p>Browse the free public reports below to see the quality of our data.</p>
+      <button class="btn" style="width: 100%; margin-bottom: 10px;">⬇ Download Free Sample Report</button>
+    </div>
+  </div>
+
+  <footer>
+    YouTube Intel Studio · Author: Olanrewaju Sodiq<br>
+    All analysis runs as fixed JavaScript rules. No AI, no external analysis service.
+  </footer>
+
+  <!-- CONFIGURATION FOR THE SCRIPT -->
+  <script>
+    window.PREVIEW = {
+      config: {
+        // CRITICAL: Replace the text below with your actual /exec URL from Google Apps Script
+        bridge: 'PASTE_YOUR_EXEC_URL_HERE' 
+      }
+    };
+  </script>
+
+  <!-- COMPLETE EMAIL-UNLOCK + ANALYTICS SCRIPT -->
+  <script>
+  (function(){
+    if(!window.PREVIEW||!window.PREVIEW.config||!window.PREVIEW.config.bridge) return;
+    var B = window.PREVIEW.config.bridge;
+    
+    var PUBLIC_LOG_SECRET = 'PUBLIC-LOG-ONLY-KEY'; 
+    function logPublicEvent(eventName, details) {
+      try {
+        fetch(B, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ 
+            action: 'log_event', 
+            secret: PUBLIC_LOG_SECRET, 
+            event_name: 'public_' + eventName, 
+            details: details || '' 
+          })
+        }).catch(function(){});
+      } catch(e) {}
+    }
+
+    var say = function(m, t) {
+      try { if(typeof toast === 'function') return toast(m, t); } catch(e) {}
+      alert(m);
+    };
+
+    function hashEmail(em) {
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(em.trim().toLowerCase()))
+        .then(function(b) {
+          return Array.prototype.map.call(new Uint8Array(b), function(x) {
+            return x.toString(16).padStart(2, '0');
+          }).join('');
+        });
+    }
+
+    function jsonp(u) {
+      return new Promise(function(res, rej) {
+        var cb = 'ciCb' + Math.random().toString(36).slice(2), s = document.createElement('script'), t;
+        function done() { clearTimeout(t); window[cb] = function(){}; s.remove(); }
+        window[cb] = function(d) { done(); res(d); };
+        s.onerror = function() { done(); rej(new Error('network')); };
+        t = setTimeout(function() { done(); rej(new Error('timeout')); }, 9000);
+        s.src = u + (u.indexOf('?') > -1 ? '&' : '?') + 'cb=' + cb;
+        document.head.appendChild(s);
+      });
+    }
+
+    document.querySelectorAll('.pinrow').forEach(function(row) {
+      if(row.dataset.emailUnlock) return;
+      row.dataset.emailUnlock = '1';
+      
+      var em = document.createElement('input');
+      em.type = 'email';
+      em.placeholder = 'Purchase email';
+      
+      var btn = document.createElement('button');
+      btn.className = 'btn';
+      btn.textContent = 'Unlock';
+      
+      btn.onclick = function() {
+        var v = em.value;
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+          logPublicEvent('unlock_fail_invalid_email', v);
+          return say('Enter a valid email');
+        }
+        
+        logPublicEvent('unlock_attempt', v);
+        
+        hashEmail(v).then(function(h) {
+          return jsonp(B + (B.indexOf('?') > -1 ? '&' : '?') + 'action=tier&h=' + h);
+        }).then(function(r) {
+          if(r && r.tier > 0) {
+            logPublicEvent('unlock_success_tier' + r.tier, v);
+            say('Unlocked tier ' + r.tier);
+          } else {
+            logPublicEvent('unlock_fail_no_license', v);
+            say('No license found for this email');
+          }
+        }).catch(function() {
+          logPublicEvent('unlock_fail_network_error', v);
+          say('Lookup failed. Check your connection.');
+        });
+      };
+      
+      row.appendChild(em);
+      row.appendChild(btn);
+    });
+  })();
+  </script>
+
+</body>
+</html>
