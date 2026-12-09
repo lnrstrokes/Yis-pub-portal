@@ -2,69 +2,347 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YouTube Intel Studio — Lead Intelligence</title>
-<meta name="description" content="Verified YouTube channel leads, emails, and signals. One-time reports or All-Access subscription.">
-<meta name="theme-color" content="#0d0d12">
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-XXXXXXXXXX"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-XXXXXXXXXX');</script>
-<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','YOUR_PIXEL_ID');fbq('track','PageView');</script>
-<style>
-:root{--bg:#0d0d12;--card:#1a1a24;--border:#2a2a3a;--text:#e0e0e0;--muted:#a0a0b0;--accent:#8a2be2;--accent-hover:#9d4edd;--glow:rgba(138,43,226,0.3);--success:#00d084}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-nav{position:sticky;top:0;z-index:100;background:rgba(13,13,18,0.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:1rem;display:flex;justify-content:space-between;align-items:center}
-.nav-logo{font-weight:bold;color:var(--accent);font-size:1.1rem}.nav-cta{background:var(--accent);color:white;padding:0.5rem 1rem;border-radius:6px;text-decoration:none;font-size:0.9rem;font-weight:600}
-.hero{padding:4rem 1.5rem 3rem;text-align:center;background:radial-gradient(ellipse at top,rgba(138,43,226,0.15) 0%,transparent 60%)}
-.hero h1{font-size:clamp(2rem,6vw,3.5rem);font-weight:800;line-height:1.1;margin-bottom:1rem;background:linear-gradient(135deg,#fff 0%,#8a2be2 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.hero p{font-size:1.2rem;color:var(--muted);max-width:600px;margin:0 auto 2rem}
-.hero-cta{display:inline-block;background:var(--accent);color:white;padding:1rem 2rem;border-radius:8px;text-decoration:none;font-weight:700;font-size:1.1rem;box-shadow:0 4px 20px var(--glow)}
-.hero-trust{margin-top:2rem;font-size:0.9rem;color:var(--muted)}.hero-trust span{color:var(--success);font-weight:600}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:2rem 1.5rem;max-width:800px;margin:0 auto}
-.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem 1rem;text-align:center}.stat-num{font-size:2rem;font-weight:800;color:var(--accent);display:block}.stat-label{font-size:0.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px}
-section{padding:3rem 1.5rem;max-width:1100px;margin:0 auto}.section-title{font-size:1.8rem;font-weight:700;margin-bottom:0.5rem}.section-sub{color:var(--muted);margin-bottom:2rem;font-size:1.05rem}
-.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
-.tier{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;position:relative;transition:all 0.3s}
-.tier:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 8px 30px var(--glow)}
-.tier.featured{border-color:var(--accent)}.tier.featured::before{content:'MOST POPULAR';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:white;padding:4px 12px;border-radius:20px;font-size:0.7rem;font-weight:700}
-.tier.sub{border-color:var(--success);background:linear-gradient(135deg,var(--card) 0%,rgba(0,208,132,0.08) 100%)}.tier.sub::before{content:'BEST VALUE';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--success);color:#0d0d12;padding:4px 12px;border-radius:20px;font-size:0.7rem;font-weight:700}
-.tier-name{font-size:1.3rem;font-weight:700;margin-bottom:0.5rem}.tier-price{font-size:2.2rem;font-weight:800;color:var(--accent);margin:1rem 0}.tier.sub .tier-price{color:var(--success)}.tier-price span{font-size:0.95rem;color:var(--muted);font-weight:400}
-.tier-features{list-style:none;margin:1.5rem 0}.tier-features li{padding:0.5rem 0;color:var(--muted);font-size:0.95rem}.tier-features li::before{content:'\2713';color:var(--success);font-weight:bold;margin-right:0.5rem}
-.tier-btn{display:block;width:100%;background:var(--accent);color:white;padding:1rem;border-radius:8px;text-align:center;text-decoration:none;font-weight:700;font-size:1rem;border:none;cursor:pointer}
-.tier.sub .tier-btn{background:var(--success);color:#0d0d12}.tier-btn.outline{background:transparent;border:2px solid var(--accent);color:var(--accent)}
-.sample-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;overflow:hidden}
-.sample-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem}.sample-header h3{font-size:1.2rem}
-.sample-badge{background:rgba(138,43,226,0.15);color:var(--accent);padding:4px 10px;border-radius:20px;font-size:0.8rem;font-weight:600}
-.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:0.9rem}th{text-align:left;padding:0.75rem;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);font-size:0.8rem;text-transform:uppercase}td{padding:0.75rem;border-bottom:1px solid var(--border)}
-.blur-cell{filter:blur(4px);user-select:none}.locked-overlay{text-align:center;padding:2rem;color:var(--muted)}.locked-overlay strong{color:var(--accent)}
-.unlock-card{background:linear-gradient(135deg,rgba(138,43,226,0.1) 0%,var(--card) 100%);border:2px solid var(--accent);border-radius:16px;padding:2.5rem 1.5rem;text-align:center}
-.unlock-card h2{font-size:1.8rem;margin-bottom:0.5rem}.unlock-card p{color:var(--muted);margin-bottom:1.5rem}
-.unlock-form{display:flex;gap:0.75rem;max-width:500px;margin:0 auto;flex-wrap:wrap}.unlock-form input{flex:1;min-width:200px;padding:1rem;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:1rem}.unlock-form button{padding:1rem 2rem;border-radius:8px;background:var(--accent);color:white;border:none;font-weight:700;font-size:1rem;cursor:pointer}
-.faq-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.25rem;margin-bottom:1rem}.faq-item h4{font-size:1.05rem;margin-bottom:0.5rem}.faq-item p{color:var(--muted);font-size:0.95rem}
-footer{text-align:center;padding:2rem 1.5rem;color:var(--muted);font-size:0.85rem;border-top:1px solid var(--border);margin-top:3rem}
-.loading{text-align:center;padding:2rem;color:var(--muted)}.spinner{display:inline-block;width:24px;height:24px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--border);padding:1rem 1.5rem;border-radius:8px;z-index:1000;box-shadow:0 4px 20px rgba(0,0,0,0.5)}.toast.ok{border-color:var(--success)}.toast.err{border-color:#ff4444}
-@media(max-width:600px){.stats{grid-template-columns:1fr}.hero{padding:3rem 1rem 2rem}section{padding:2rem 1rem}.tier{padding:1.5rem}.unlock-form{flex-direction:column}.unlock-form input,.unlock-form button{width:100%}}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Intelligence Studio — Public YouTube channel data, packaged for outreach</title>
+<meta name="description" content="YouTube Intelligence Studio turns public YouTube metadata into a clean channel dataset with subscriber counts, sponsor signals and export-ready reports. Browse the sample before you buy.">
+<meta name="theme-color" content="#08080B">
+<link rel="canonical" href="./index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="YouTube Intelligence Studio — Public YouTube channel data">
+<meta property="og:description" content="A curated channel dataset built from public YouTube metadata. Sample rows are free to browse.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237C6BFF'/%3E%3Cpath d='M12 9l10 7-10 7z' fill='%230B0716'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<nav><div class="nav-logo">📺 YouTube Intel Studio</div><a href="#tiers" class="nav-cta">View Tiers</a></nav>
-<section class="hero"><h1 id="heroTitle">YouTube Lead Intelligence</h1><p id="heroTagline">Verified channels, emails, and signals. Buy a report once, or subscribe for every future batch.</p><a href="#tiers" class="hero-cta">See Pricing →</a><div class="hero-trust"><span id="trustCount">0</span> leads · <span id="trustVideos">0</span> videos · Updated this week</div></section>
-<div class="stats"><div class="stat"><span class="stat-num" id="statLeads">—</span><span class="stat-label">Verified Leads</span></div><div class="stat"><span class="stat-num" id="statVideos">—</span><span class="stat-label">Video Signals</span></div><div class="stat"><span class="stat-num" id="statNiches">—</span><span class="stat-label">Niches Covered</span></div></div>
-<section id="tiers"><h2 class="section-title">Choose Your Plan</h2><p class="section-sub">One-time = the current report only. All-Access = every future batch, delivered automatically.</p><div class="tiers" id="tiersContainer"><div class="loading"><div class="spinner"></div><p>Loading tiers...</p></div></div></section>
-<section id="samples"><h2 class="section-title">See What You Get</h2><p class="section-sub">First 10 rows free. Full dataset unlocks with your tier.</p>
-<div class="sample-card"><div class="sample-header"><h3>📊 Sample Leads (T2)</h3><span class="sample-badge" id="leadsTotal">Loading...</span></div><div class="table-wrap" id="leadsTable"><div class="loading"><div class="spinner"></div></div></div></div>
-<div class="sample-card"><div class="sample-header"><h3>🎬 Sample Video Signals (T1)</h3><span class="sample-badge" id="videosTotal">Loading...</span></div><div class="table-wrap" id="videosTable"><div class="loading"><div class="spinner"></div></div></div></div></section>
-<section><div class="unlock-card"><h2>Already a Customer?</h2><p>Enter your purchase email to unlock your tier.</p><div class="unlock-form" id="unlockForm"></div></div></section>
-<section><h2 class="section-title">Frequently Asked</h2>
-<div class="faq-item"><h4>What do I get for a one-time payment?</h4><p>A snapshot of the current batch (channels, handles, niches, subs, and emails depending on tier). It is yours forever, but it does not auto-update.</p></div>
-<div class="faq-item"><h4>How do I get weekly updates?</h4><p>The All-Access subscription delivers each new batch automatically, plus the SEO intelligence module.</p></div>
-<div class="faq-item"><h4>Why separate report and subscription?</h4><p>A report is a point-in-time dataset. A subscription is the ongoing pipeline. Choose based on whether you need fresh data every week.</p></div>
-<div class="faq-item"><h4>How is the data collected?</h4><p>Fixed JavaScript rules scan public YouTube metadata. No AI, no external analysis service. Compliant with platform ToS.</p></div>
-<div class="faq-item"><h4>What is the difference between tiers?</h4><p><strong>T1</strong> = video signals. <strong>T2</strong> = leads with verified emails. <strong>T3</strong> = full bundle with drafts and rollups.</p></div></section>
-<footer>YouTube Intel Studio · Author: <strong>Olanrewaju Sodiq</strong><br>All analysis runs as fixed JavaScript rules on public data. No AI, no external analysis service.</footer>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grid-lines" aria-hidden="true"></div>
 
-<script>window.PREVIEW={config:{bridge:'https://script.google.com/macros/s/AKfycbyJVNozy13W356xx-ZQDUoUFY36reHezh3miH0u5XvC8fYomFxhF9O7aNca0VkE31PO6Q/exec'}};</script>
-<script src="app.js"></script>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html" aria-label="YouTube Intelligence Studio home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span data-brand>YouTube Intelligence Studio</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="data.html">Dataset</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="method.html">Method</a>
+      <a href="legal.html">Legal</a>
+    </nav>
+    <div class="hdr-actions">
+      <a class="hdr-link" href="access.html">Customer access</a>
+      <a class="btn btn-primary btn-sm" href="pricing.html">Get access</a>
+      <button class="icon-btn hdr-mobile" id="mnavBtn" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav" hidden>
+    <a href="data.html">Dataset</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="method.html">Method</a>
+    <a href="access.html">Customer access</a>
+    <a href="legal.html">Legal</a>
+    <a class="btn btn-primary" href="pricing.html">Get access</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="pill">Live batch</span>
+            <span><b id="hbChannels">—</b> channels · <b id="hbSignals">—</b> signals</span>
+          </div>
+          <h1 class="grad">Channel data that reads like research, not a scrape.</h1>
+          <p class="lede" id="hbTagline">Public YouTube metadata, cleaned into a dataset your team can open, filter and send to a client.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="data.html">Explore the dataset <span class="ar" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost btn-lg" href="pricing.html">See pricing</a>
+          </div>
+          <div class="hero-meta">
+            <span><i class="dot" aria-hidden="true"></i>Sample rows are free</span>
+            <span>No account to browse</span>
+            <span>CSV + report, delivered by email</span>
+          </div>
+        </div>
+
+        <div class="window" aria-hidden="true">
+          <div class="window-bar">
+            <span class="lights"><i></i><i></i><i></i></span>
+            <span class="path">dataset / channel_sample.csv</span>
+          </div>
+          <div class="window-body">
+            <div class="tbl-wrap" id="heroTable">
+              <div class="sk-row"><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
+              <div class="sk-row"><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
+              <div class="sk-row"><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
+              <div class="sk-row"><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
+              <div class="sk-row"><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
+            </div>
+            <p class="tiny dim" style="margin-top:12px" id="heroFoot">Loading the current sample…</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- stats -->
+  <section class="sec-tight" aria-label="Dataset at a glance">
+    <div class="wrap">
+      <div class="stats rv">
+        <div class="stat">
+          <span class="stat-num" data-count id="sChannels">—</span>
+          <span class="stat-label">Channels</span>
+          <p class="stat-note">Deduplicated channel rows in the current batch.</p>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count id="sSignals">—</span>
+          <span class="stat-label">Signals</span>
+          <p class="stat-note">Channel-level sponsor and topic matches.</p>
+        </div>
+        <div class="stat">
+          <span class="stat-num">3 + 1</span>
+          <span class="stat-label">Formats</span>
+          <p class="stat-note">Three one-time reports, one monthly plan.</p>
+        </div>
+        <div class="stat">
+          <span class="stat-num">Weekly</span>
+          <span class="stat-label">Refresh</span>
+          <p class="stat-note">Each batch is built from public metadata.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- what's inside -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">What you get</span>
+        <h2>Three kinds of row. One clean file.</h2>
+        <p>Every report is a spreadsheet plus a short written summary. Nothing is buried in a dashboard you have to log into.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card card-pad card-hover rv">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <h3>Channel rows</h3>
+          <p>Channel name, handle, subscriber count and size band. Deduplicated by handle, so one channel is one row.</p>
+        </article>
+        <article class="card card-pad card-hover rv">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 17V7m0 10h18M7 14l3-4 3 3 4-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Signal rows</h3>
+          <p>Topic matches and sponsor labels, with a review flag where a label is unattributed or still needs a human check.</p>
+        </article>
+        <article class="card card-pad card-hover rv">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4h7l4 4v12H7V4zm7 0v4h4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <h3>Report pack</h3>
+          <p>CSV, a change note against the last batch, and a one-page method note you can forward to a client.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- preview -->
+  <section class="sec-tight">
+    <div class="wrap">
+      <div class="sec-head sec-head--split rv">
+        <div>
+          <span class="eyebrow">Try it</span>
+          <h2 style="margin-top:14px">Filter the sample before you pay.</h2>
+          <p style="margin-top:14px;color:var(--muted)">Search, sort and page through the free rows. The rest of the batch opens with a report.</p>
+        </div>
+        <a class="btn btn-ghost" href="data.html">Open the explorer <span class="ar" aria-hidden="true">→</span></a>
+      </div>
+      <div class="tbl-wrap rv">
+        <table id="homeLeads" class="tbl-compact">
+          <caption>Sample channel rows from the current batch</caption>
+          <thead>
+            <tr><th scope="col">Channel</th><th scope="col">Handle</th><th scope="col">Category</th><th scope="col" class="num">Subscribers</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="sk" style="width:120px"></span></td><td><span class="sk" style="width:80px"></span></td><td><span class="sk" style="width:60px"></span></td><td class="num"><span class="sk" style="width:40px;margin-left:auto"></span></td></tr>
+            <tr><td><span class="sk" style="width:150px"></span></td><td><span class="sk" style="width:90px"></span></td><td><span class="sk" style="width:70px"></span></td><td class="num"><span class="sk" style="width:40px;margin-left:auto"></span></td></tr>
+            <tr><td><span class="sk" style="width:100px"></span></td><td><span class="sk" style="width:75px"></span></td><td><span class="sk" style="width:55px"></span></td><td class="num"><span class="sk" style="width:40px;margin-left:auto"></span></td></tr>
+            <tr><td><span class="sk" style="width:135px"></span></td><td><span class="sk" style="width:85px"></span></td><td><span class="sk" style="width:65px"></span></td><td class="num"><span class="sk" style="width:40px;margin-left:auto"></span></td></tr>
+            <tr><td><span class="sk" style="width:115px"></span></td><td><span class="sk" style="width:80px"></span></td><td><span class="sk" style="width:60px"></span></td><td class="num"><span class="sk" style="width:40px;margin-left:auto"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- method -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="grid-2" style="gap:clamp(28px,5vw,64px);align-items:start">
+        <div class="rv">
+          <span class="eyebrow">Method</span>
+          <h2 style="margin-top:14px">Fixed rules. No model guessing.</h2>
+          <p class="lede" style="margin-top:16px">Each batch runs a set of written JavaScript rules over public channel pages. The same input gives the same output, so you can check any row by hand.</p>
+          <a class="btn btn-ghost" style="margin-top:26px" href="method.html">Read the method note <span class="ar" aria-hidden="true">→</span></a>
+        </div>
+        <div class="steps rv">
+          <div class="step">
+            <span class="step-n">01</span>
+            <div><h3>Collect public pages</h3><p>Channel pages, handle and subscriber count only. No private data and no logged-in scraping.</p></div>
+          </div>
+          <div class="step">
+            <span class="step-n">02</span>
+            <div><h3>Normalise and dedupe</h3><p>Handles are lowercased and merged, so the same channel cannot appear twice under two spellings.</p></div>
+          </div>
+          <div class="step">
+            <span class="step-n">03</span>
+            <div><h3>Tag and flag</h3><p>Rules add a size band, a topic match and a sponsor label. Unclear labels are marked for review, not hidden.</p></div>
+          </div>
+          <div class="step">
+            <span class="step-n">04</span>
+            <div><h3>Publish and note changes</h3><p>You get the file plus a note of what entered and left since the previous batch.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- limits -->
+  <section class="sec-tight">
+    <div class="wrap">
+      <div class="card card-pad rv" style="border-color:var(--line-2)">
+        <div class="sec-head sec-head--split" style="margin-bottom:24px">
+          <div>
+            <span class="eyebrow">Before you buy</span>
+            <h2 style="margin-top:14px;font-size:clamp(24px,2.8vw,32px)">What this data is not</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div>
+            <h4>Not a contact list for cold blasts</h4>
+            <p class="small muted" style="margin-top:8px">A contact address is included where a channel publishes one. Coverage differs by category, and each report states the count it holds.</p>
+          </div>
+          <div>
+            <h4>Not a live API</h4>
+            <p class="small muted" style="margin-top:8px">Numbers are a snapshot of the day the batch ran. Subscriber counts move after that day. The batch date is printed on every file.</p>
+          </div>
+          <div>
+            <h4>Not finished tagging</h4>
+            <p class="small muted" style="margin-top:8px">Category and sponsor tags are rule-based. Some rows carry a review flag. We show those flags instead of hiding them.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- pricing teaser -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="band rv">
+        <div>
+          <span class="eyebrow">Pricing</span>
+          <h2 style="margin-top:14px">Buy one report. Or keep the pipeline.</h2>
+          <p>A one-time report is a frozen snapshot. The monthly plan sends every new batch, with the change note.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-primary btn-lg" href="pricing.html">Compare plans <span class="ar" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost btn-lg" href="access.html">I have a license</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- faq -->
+  <section class="sec-tight">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Questions</span>
+        <h2 style="margin-top:14px">Short answers</h2>
+      </div>
+      <div class="faq rv">
+        <details class="faq-item">
+          <summary>Where does the data come from?</summary>
+          <div class="faq-a">Public YouTube channel pages. We read the name, handle, subscriber count and public page text. We do not log in, and we do not buy data from third parties.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How is it delivered?</summary>
+          <div class="faq-a">As a CSV plus a short PDF summary, by email after checkout. The monthly plan sends a new file each time a batch runs.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I resell it?</summary>
+          <div class="faq-a">The T3 report and the monthly plan include an internal commercial license. You may use the data inside client work. You may not republish it as a competing dataset. The full terms are on the <a href="legal.html">legal page</a>.</div>
+        </details>
+        <details class="faq-item">
+          <summary>What happens if a row is wrong?</summary>
+          <div class="faq-a">Tell us the row and we will correct it in the next batch, or replace the report if the error is material. The <a href="legal.html#refunds">refund policy</a> covers this in plain language.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Is this allowed?</summary>
+          <div class="faq-a">It covers public pages only, keeps no private data, and honours removal requests within one batch. Read the <a href="method.html#compliance">compliance note</a> for the detail.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-tight">
+    <div class="wrap">
+      <div class="band rv">
+        <div>
+          <h2>Open the dataset first.</h2>
+          <p>Ten rows are free, with sort, search and paging. Check the shape of the data before you spend anything.</p>
+        </div>
+        <a class="btn btn-primary btn-lg" href="data.html">Browse the sample <span class="ar" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div class="ftr-brand">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span data-brand>YouTube Intelligence Studio</span></a>
+        <p>Public YouTube channel data, packaged for people who write outreach.</p>
+        <p class="tiny dim">Formerly CreatorIntel.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="data.html">Dataset explorer</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="access.html">Customer access</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="method.html">Method and limits</a></li>
+          <li><a href="method.html#compliance">Compliance</a></li>
+          <li><a href="legal.html#privacy">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="legal.html#terms">Terms</a></li>
+          <li><a href="legal.html#refunds">Refunds</a></li>
+          <li><a href="legal.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr-base">
+      <span>© <span id="yr">2026</span> <span data-brand>YouTube Intelligence Studio</span>. All rights reserved.</span>
+      <span>Not affiliated with YouTube or Google.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>

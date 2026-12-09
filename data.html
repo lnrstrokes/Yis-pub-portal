@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dataset explorer — YouTube Intelligence Studio</title>
+<meta name="description" content="Search, filter, sort and page through free sample rows of the YouTube Intelligence Studio channel and signal dataset before you buy a report.">
+<meta name="theme-color" content="#08080B">
+<link rel="canonical" href="./data.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237C6BFF'/%3E%3Cpath d='M12 9l10 7-10 7z' fill='%230B0716'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grid-lines" aria-hidden="true"></div>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html" aria-label="YouTube Intelligence Studio home">
+      <span class="brand-mark" aria-hidden="true"></span><span data-brand>YouTube Intelligence Studio</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="data.html" aria-current="page">Dataset</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="method.html">Method</a>
+      <a href="legal.html">Legal</a>
+    </nav>
+    <div class="hdr-actions">
+      <a class="hdr-link" href="access.html">Customer access</a>
+      <a class="btn btn-primary btn-sm" href="pricing.html">Get access</a>
+      <button class="icon-btn hdr-mobile" id="mnavBtn" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav" hidden>
+    <a href="data.html">Dataset</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="method.html">Method</a>
+    <a href="access.html">Customer access</a>
+    <a href="legal.html">Legal</a>
+    <a class="btn btn-primary" href="pricing.html">Get access</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="sec-tight" style="padding-top:clamp(36px,5vw,60px)">
+    <div class="wrap">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-bottom:clamp(26px,4vw,40px)">
+        <div style="max-width:640px">
+          <span class="eyebrow">Dataset explorer</span>
+          <h1 style="font-size:clamp(32px,4.4vw,52px);margin-top:16px">Look at the rows first.</h1>
+          <p class="lede" style="margin-top:16px">Ten free rows per table. Search, sort and page them here, then decide. No account, no email wall.</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="chip chip-good"><i class="dot" aria-hidden="true"></i><span id="batchState">Batch live</span></span>
+          <span class="chip mono" id="batchDate">—</span>
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <div class="ctrl">
+          <div class="tabs" role="tablist" aria-label="Dataset table">
+            <button role="tab" id="tab-leads" aria-selected="true" aria-controls="panel" data-tab="leads">Channels</button>
+            <button role="tab" id="tab-signals" aria-selected="false" aria-controls="panel" data-tab="signals">Signals</button>
+          </div>
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <label class="tiny dim" for="q" style="position:absolute;left:-9999px">Search rows</label>
+            <input class="input" id="q" type="search" placeholder="Search channel or handle" autocomplete="off">
+          </div>
+          <label class="tiny dim" for="band" style="position:absolute;left:-9999px">Filter by size</label>
+          <select class="select" id="band">
+            <option value="">All sizes</option>
+            <option value="1M+">1M+ subscribers</option>
+            <option value="100K–1M">100K – 1M</option>
+            <option value="10K–100K">10K – 100K</option>
+            <option value="Under 10K">Under 10K</option>
+          </select>
+          <span class="ctrl-meta" id="countMeta">—</span>
+        </div>
+
+        <div id="panel" role="tabpanel" aria-labelledby="tab-leads">
+          <div class="tbl-wrap" id="tableHost" aria-live="polite">
+            <div class="sk-row"><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
+            <div class="sk-row"><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
+            <div class="sk-row"><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
+            <div class="sk-row"><span class="sk"></span><span class="sk"></span><span class="sk"></span><span class="sk"></span></div>
+          </div>
+          <div class="pager" id="pager" hidden>
+            <span class="pager-info" id="pageInfo"></span>
+            <div class="pager-btns">
+              <button class="pg" id="prev" aria-label="Previous page">‹</button>
+              <button class="pg" id="next" aria-label="Next page">›</button>
+            </div>
+          </div>
+          <div id="lockHost"></div>
+        </div>
+
+        <p class="form-note" id="dataNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-tight">
+    <div class="wrap">
+      <div class="grid-3">
+        <div class="card card-pad">
+          <h4>Columns in the file</h4>
+          <p class="small muted" style="margin-top:10px">Channels: name, handle, subscriber count, size band, category where tagged. Signals: channel, topic, sponsor label, review flag.</p>
+        </div>
+        <div class="card card-pad">
+          <h4>What stays locked</h4>
+          <p class="small muted" style="margin-top:10px">All rows past the free ten, the category tags in full, and the change note against the previous batch.</p>
+        </div>
+        <div class="card card-pad">
+          <h4>How it arrives</h4>
+          <p class="small muted" style="margin-top:10px">A CSV and a PDF summary, sent to the email address on the order. No login, no dashboard.</p>
+        </div>
+      </div>
+      <div class="band" style="margin-top:22px">
+        <div>
+          <h2 style="font-size:clamp(22px,2.6vw,30px)">Need the full table?</h2>
+          <p style="margin-top:10px">A one-time report opens every row in this batch. The monthly plan keeps it current.</p>
+        </div>
+        <a class="btn btn-primary btn-lg" href="pricing.html">See plans <span class="ar" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div class="ftr-brand">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span data-brand>YouTube Intelligence Studio</span></a>
+        <p>Public YouTube channel data, packaged for people who write outreach.</p>
+        <p class="tiny dim">Formerly CreatorIntel.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="data.html">Dataset explorer</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="access.html">Customer access</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="method.html">Method and limits</a></li>
+          <li><a href="method.html#compliance">Compliance</a></li>
+          <li><a href="legal.html#privacy">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="legal.html#terms">Terms</a></li>
+          <li><a href="legal.html#refunds">Refunds</a></li>
+          <li><a href="legal.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr-base">
+      <span>© <span id="yr">2026</span> <span data-brand>YouTube Intelligence Studio</span>. All rights reserved.</span>
+      <span>Not affiliated with YouTube or Google.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/explorer.js"></script>
+</body>
+</html>

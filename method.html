@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method and limits — YouTube Intelligence Studio</title>
+<meta name="description" content="How the YouTube Intelligence Studio dataset is built: public sources only, fixed rules, review flags, batch dating, and the known gaps in the data.">
+<meta name="theme-color" content="#08080B">
+<link rel="canonical" href="./method.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237C6BFF'/%3E%3Cpath d='M12 9l10 7-10 7z' fill='%230B0716'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grid-lines" aria-hidden="true"></div>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html" aria-label="YouTube Intelligence Studio home">
+      <span class="brand-mark" aria-hidden="true"></span><span data-brand>YouTube Intelligence Studio</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="data.html">Dataset</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="method.html" aria-current="page">Method</a>
+      <a href="legal.html">Legal</a>
+    </nav>
+    <div class="hdr-actions">
+      <a class="hdr-link" href="access.html">Customer access</a>
+      <a class="btn btn-primary btn-sm" href="pricing.html">Get access</a>
+      <button class="icon-btn hdr-mobile" id="mnavBtn" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav" hidden>
+    <a href="data.html">Dataset</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="method.html">Method</a>
+    <a href="access.html">Customer access</a>
+    <a href="legal.html">Legal</a>
+    <a class="btn btn-primary" href="pricing.html">Get access</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="sec-tight" style="padding-top:clamp(40px,5.5vw,72px)">
+    <div class="wrap">
+      <div style="max-width:720px">
+        <span class="eyebrow">Method</span>
+        <h1 style="font-size:clamp(32px,4.4vw,54px);margin-top:16px">How the file is built, and where it stops.</h1>
+        <p class="lede" style="margin-top:18px">This page is the note that ships with every report. It says what we read, what the rules do, and which parts of the data are still weak.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-tight">
+    <div class="wrap">
+      <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:0">
+        <nav class="toc" aria-label="On this page">
+          <a href="#sources">Sources</a>
+          <a href="#rules">Rules</a>
+          <a href="#tagging">Tagging</a>
+          <a href="#freshness">Freshness</a>
+          <a href="#gaps">Known gaps</a>
+          <a href="#compliance">Compliance</a>
+          <a href="#removal">Removal</a>
+        </nav>
+
+        <div class="prose">
+          <h2 id="sources">1. Sources</h2>
+          <p>Everything starts on a public YouTube channel page. We read four things:</p>
+          <ul>
+            <li>the channel name as it appears on the page;</li>
+            <li>the public handle, for example <span class="mono">@handle</span>;</li>
+            <li>the subscriber count that YouTube shows in public;</li>
+            <li>public page text, used only to place the channel in a topic and to spot a sponsor mention.</li>
+          </ul>
+          <p>We do not sign in, we do not read private analytics, and we do not take data from a third-party reseller. A contact email is added only when the channel publishes one on a public page.</p>
+
+          <h2 id="rules">2. Rules, not models</h2>
+          <p>Every column is produced by a written JavaScript rule. A rule takes the page text, applies a fixed test, and returns a value or a flag. There is no language model in the pipeline, so the same page gives the same result today and next month.</p>
+          <p>This matters for checking our work: pick any row, open the channel page, and you can reproduce the value yourself.</p>
+
+          <h2 id="tagging">3. Tagging and review flags</h2>
+          <p>Two columns are rule-made and can be wrong:</p>
+          <ul>
+            <li><strong>Topic.</strong> This is the query that matched the row. It is not the video title and it is not a claim about the channel's whole output.</li>
+            <li><strong>Sponsor signal.</strong> A brand name found in public page text. When the rule cannot name a brand, the row is marked <em>Unattributed Commercial Signal</em>. When a human still has to confirm it, the row is marked <em>Needs review</em>.</li>
+          </ul>
+          <p>Flags stay visible in the file. We do not delete an unclear row to make the counts look cleaner. A report states how many of its rows carry a flag.</p>
+
+          <h2 id="freshness">4. Freshness</h2>
+          <p>A batch is a snapshot. Subscriber counts, handles and sponsor mentions all move after the run. Every file prints the batch date in the first rows and in the file name.</p>
+          <p>One-time reports never update. The monthly plan sends each new batch with a change note that lists the channels added, removed and re-tagged.</p>
+
+          <h2 id="gaps">5. Known gaps</h2>
+          <div class="callout">
+            <p><strong>Be sceptical of anyone who claims a perfect list, including us.</strong> These gaps are real and are stated on the product pages too.</p>
+          </div>
+          <ul>
+            <li><strong>Category coverage is not complete.</strong> In the current batch most channel rows are still untagged. Where coverage is low, the explorer hides the category column instead of showing a column of blanks.</li>
+            <li><strong>Contact email is not guaranteed.</strong> Many channels publish no address. Each report states its email coverage as a count, so you can judge it before you rely on it.</li>
+            <li><strong>Subscriber counts are rounded by YouTube.</strong> Treat them as a size signal, not an exact figure.</li>
+            <li><strong>Sponsor labels are evidence, not proof.</strong> A brand name on a page can come from an affiliate link, a giveaway or a past campaign. Use the flag to decide what needs a look.</li>
+            <li><strong>Language coverage is English-first.</strong> Rules handle English page text best.</li>
+          </ul>
+
+          <h2 id="compliance">6. Compliance</h2>
+          <p>The dataset is built from public information. We aim to stay inside three limits:</p>
+          <ul>
+            <li><strong>Platform terms.</strong> We read public pages only, at a low request rate, and we stop on request. We do not bypass a login, a paywall or a rate limit.</li>
+            <li><strong>Data protection.</strong> A channel handle is public. A contact email is personal data, so we include only addresses a creator has chosen to publish for business contact, and we honour removal and objection requests. The legal basis we rely on is legitimate interest in business-to-business outreach, balanced against the creator's rights. See the <a href="legal.html#privacy">privacy notice</a>.</li>
+            <li><strong>Honest selling.</strong> No page claims a number we cannot show. Counts on this site come from the live batch. Where a feature is not finished, the page says so.</li>
+          </ul>
+
+          <h2 id="removal">7. Removal and correction</h2>
+          <p>If you are a channel owner and you want your row, your handle or your published address out of the dataset, write to <a href="#" data-mail>support</a> from the address in question, or from any address that proves control of the channel. We remove the row in the next batch and confirm by reply. Removal is free and needs no reason.</p>
+          <p>If you bought a report and a row is wrong, send the row number. Material errors are corrected or refunded under the <a href="legal.html#refunds">refund policy</a>.</p>
+
+          <h2>8. What this page is not</h2>
+          <p>This is a plain-language method note, not legal advice and not a warranty of accuracy. It describes the process as it runs today; the <a href="legal.html#terms">terms</a> set out what you can rely on.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-tight">
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2 style="font-size:clamp(22px,2.6vw,30px)">Check a row yourself.</h2>
+          <p>Open the explorer, pick a channel, and compare it with the public page. That is the whole test.</p>
+        </div>
+        <a class="btn btn-primary btn-lg" href="data.html">Open the sample <span class="ar" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div class="ftr-brand">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span data-brand>YouTube Intelligence Studio</span></a>
+        <p>Public YouTube channel data, packaged for people who write outreach.</p>
+        <p class="tiny dim">Formerly CreatorIntel.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="data.html">Dataset explorer</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="access.html">Customer access</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="method.html">Method and limits</a></li>
+          <li><a href="method.html#compliance">Compliance</a></li>
+          <li><a href="legal.html#privacy">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="legal.html#terms">Terms</a></li>
+          <li><a href="legal.html#refunds">Refunds</a></li>
+          <li><a href="legal.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr-base">
+      <span>© <span id="yr">2026</span> <span data-brand>YouTube Intelligence Studio</span>. All rights reserved.</span>
+      <span>Not affiliated with YouTube or Google.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/pages.js"></script>
+</body>
+</html>
