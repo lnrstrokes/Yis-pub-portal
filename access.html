@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer access — YouTube Intelligence Studio</title>
+<meta name="description" content="Check the license for your purchase email and find your report download.">
+<meta name="theme-color" content="#08080B">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237C6BFF'/%3E%3Cpath d='M12 9l10 7-10 7z' fill='%230B0716'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grid-lines" aria-hidden="true"></div>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html" aria-label="YouTube Intelligence Studio home">
+      <span class="brand-mark" aria-hidden="true"></span><span data-brand>YouTube Intelligence Studio</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="data.html">Dataset</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="method.html">Method</a>
+      <a href="legal.html">Legal</a>
+    </nav>
+    <div class="hdr-actions">
+      <a class="hdr-link" href="access.html" aria-current="page">Customer access</a>
+      <a class="btn btn-primary btn-sm" href="pricing.html">Get access</a>
+      <button class="icon-btn hdr-mobile" id="mnavBtn" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 5h12M2 11h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mnav" id="mnav" hidden>
+    <a href="data.html">Dataset</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="method.html">Method</a>
+    <a href="access.html">Customer access</a>
+    <a href="legal.html">Legal</a>
+    <a class="btn btn-primary" href="pricing.html">Get access</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="sec" style="padding-top:clamp(44px,6vw,84px)">
+    <div class="wrap" style="max-width:760px">
+      <span class="eyebrow">Customer access</span>
+      <h1 style="font-size:clamp(30px,4.2vw,48px);margin-top:16px">Find your license.</h1>
+      <p class="lede" style="margin-top:16px">Enter the email address you paid with. We check it against the license list and tell you which tier you hold.</p>
+
+      <div class="card card-pad" style="margin-top:34px">
+        <form class="form-row" id="accessForm" novalidate>
+          <label for="email" style="position:absolute;left:-9999px">Purchase email</label>
+          <input class="input" id="email" type="email" name="email" placeholder="you@company.com" autocomplete="email" required>
+          <button class="btn btn-primary" id="checkBtn" type="submit">Check license</button>
+        </form>
+        <p class="form-note">We send only a hash of the address to look you up. The address itself is not logged on this page.</p>
+        <div id="result" aria-live="polite" style="margin-top:22px"></div>
+      </div>
+
+      <div class="grid-2" style="margin-top:22px">
+        <div class="card card-pad">
+          <h4>File not in your inbox?</h4>
+          <p class="small muted" style="margin-top:10px">Check spam, then reply to your receipt. We resend the same file at no cost.</p>
+        </div>
+        <div class="card card-pad">
+          <h4>Bought with another address?</h4>
+          <p class="small muted" style="margin-top:10px">Use the address on the receipt. If you paid through an employer, their finance team holds the licence email.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div class="ftr-brand">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span><span data-brand>YouTube Intelligence Studio</span></a>
+        <p>Public YouTube channel data, packaged for people who write outreach.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="data.html">Dataset explorer</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="access.html">Customer access</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Trust</h4>
+        <ul>
+          <li><a href="method.html">Method and limits</a></li>
+          <li><a href="method.html#compliance">Compliance</a></li>
+          <li><a href="legal.html#privacy">Privacy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="legal.html#terms">Terms</a></li>
+          <li><a href="legal.html#refunds">Refunds</a></li>
+          <li><a href="legal.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftr-base">
+      <span>© <span id="yr">2026</span> <span data-brand>YouTube Intelligence Studio</span>. All rights reserved.</span>
+      <span>Not affiliated with YouTube or Google.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/access.js"></script>
+</body>
+</html>
