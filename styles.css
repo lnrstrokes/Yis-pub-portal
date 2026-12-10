@@ -225,6 +225,12 @@ th.num{text-align:right}
 .locked-tx span{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
 .mask{color:var(--dim);letter-spacing:.18em;font-family:var(--mono);font-size:11px;user-select:none}
 
+/* Locked teaser rows: bars only. No real value is in the page at all,
+   so a browser trick cannot uncover one. */
+.bar{display:block;height:9px;border-radius:4px;background:linear-gradient(90deg,var(--panel-3),var(--line-2));opacity:.75}
+.locked-row td{height:38px;vertical-align:middle}
+.locked-row{opacity:.85}
+
 /* ---------- pricing ---------- */
 .price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
 .plan{position:relative;display:flex;flex-direction:column;padding:24px;border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));transition:border-color .25s,transform .25s var(--ease)}

@@ -16,7 +16,14 @@ window.CI_CONFIG = {
      Leave this empty. The site falls back to "Request access" when a plan link is blank. */
   checkout: { t1: "", t2: "", t3: "", sub: "" },
 
-  previewRows: 10,
+  /* Free sample size asked from the bridge. The sheet value preview_rows
+     is the cap that wins today, so the sheet must say 20 as well. */
+  previewRows: 20,
+
+  /* Locked teaser rows shown after the free rows. They are fake bars only.
+     No real locked value is ever sent to this page, so there is nothing to uncover. */
+  teaserLeads: 4,
+  teaserSignals: 4,
   requestTimeoutMs: 12000,
 
   /* How often the open page checks the sheet for a new batch, in ms (3 min). */
