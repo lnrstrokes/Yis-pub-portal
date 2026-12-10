@@ -369,3 +369,10 @@ html.js .rv.in{opacity:1;transform:none}
   .only-mobile{display:block}
   .tbl-wrap{-webkit-overflow-scrolling:touch}
 }
+
+/* new-batch notice (js/batchwatch.js) */
+.batch-notice{display:flex;align-items:center;gap:10px;padding:10px 16px;background:linear-gradient(90deg,#1B1430,#0E2A1F);color:#EDEDF5;font-size:13.5px;border-bottom:1px solid var(--line-2,#2A2A35);position:relative;z-index:60}
+.batch-notice b{color:#fff}
+.batch-notice-dot{width:9px;height:9px;border-radius:50%;background:#34D399;box-shadow:0 0 0 4px rgba(52,211,153,.18);flex:none}
+.batch-notice-x{margin-left:auto;background:none;border:0;color:#B9B9C9;font-size:20px;line-height:1;cursor:pointer;padding:2px 6px}
+.batch-notice-x:hover{color:#fff}
