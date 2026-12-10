@@ -86,7 +86,7 @@
 
     sampleLeads: function (n) {
       if (!cache.leads) {
-        cache.leads = retryIfEmpty({ action: "get_sample_leads", n: n || (C.previewRows || 10) }, function (d) {
+        cache.leads = retryIfEmpty({ action: "get_sample_leads", n: n || (C.previewRows || 20) }, function (d) {
           return d && Array.isArray(d.rows);
         });
       }
@@ -95,7 +95,7 @@
 
     sampleSignals: function (n) {
       if (!cache.signals) {
-        cache.signals = retryIfEmpty({ action: "get_sample_signals", n: n || (C.previewRows || 10) }, function (d) {
+        cache.signals = retryIfEmpty({ action: "get_sample_signals", n: n || (C.previewRows || 20) }, function (d) {
           return d && Array.isArray(d.rows);
         });
       }

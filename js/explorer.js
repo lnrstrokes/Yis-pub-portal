@@ -88,6 +88,21 @@
   }
   function isIndicTitle(t) { return /[\u0900-\u097F\u0980-\u09FF\u0B80-\u0BFF]/.test(String(t || "")); }
 
+  /* Locked teaser rows. These hold bars only. No real value from a
+     locked row is sent to this page, so no browser trick can uncover one.
+     A blur over real text can be lifted. A bar cannot. */
+  function bar(w) { return '<span class="bar" style="width:' + w + '%" aria-hidden="true"></span>'; }
+  function teaserTr(cols) {
+    var cells = "";
+    for (var i = 0; i < cols; i++) cells += "<td>" + bar([72, 54, 64, 48, 38][i] || 50) + "</td>";
+    return '<tr class="locked-row" aria-label="Locked row. Buy a report to see it.">' + cells + "</tr>";
+  }
+  function teaserHtml(count, cols) {
+    var s = "";
+    for (var i = 0; i < count; i++) s += teaserTr(cols);
+    return s;
+  }
+
   function lockPanel(remaining, label) {
     if (!remaining) return "";
     return '<div class="locked">' +
@@ -240,6 +255,13 @@
       }).join("");
     }
 
+    /* Locked teaser rows on the last page only. Bars only, no real values. */
+    var freeN = state.tab === "leads" ? state.leads.length : state.signals.length;
+    var batchTotal = state.tab === "leads" ? state.totalLeads : state.totalSignals;
+    var teaserN = state.tab === "leads" ? (cfg.teaserLeads || 4) : (cfg.teaserSignals || 4);
+    var teaserCols = state.tab === "leads" ? (state.leadsHaveTags ? 4 : 3) : 5;
+    if (state.page === pages && freeN < batchTotal) body += teaserHtml(teaserN, teaserCols);
+
     host.innerHTML = '<table class="tbl-compact' + (state.tab === "leads" ? " tbl-leads" : "") + '"><caption>' +
       (state.tab === "leads" ? "Channel rows from the current batch" : "Signal rows from the current batch. Tap a row for the video title and date.") +
       '</caption><thead>' + head + "</thead><tbody>" + body + "</tbody></table>";
@@ -324,7 +346,7 @@
     typeSel.value = typeParam; state.type = typeParam;
   }
 
-  var n = Math.max(cfg.previewRows || 10, 10);
+  var n = Math.max(cfg.previewRows || 20, 20);
   Promise.all([C.sampleLeads(n), C.sampleSignals(n), C.storefront().catch(function () { return {}; })])
     .then(function (out) {
       var leads = (Array.isArray(out[0] && out[0].rows) ? out[0].rows : []).map(normLead);
