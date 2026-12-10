@@ -8,7 +8,7 @@
     return new Promise(function (resolve, reject) {
       if (!C.bridge) { reject(new Error("bridge is not configured")); return; }
       var name = "__ci_cb" + (++cbSeq) + "_" + Date.now().toString(36);
-      var url = C.bridge + (C.bridge.indexOf("?") > -1 ? "&" : "?") +
+      var url = C.bridge + (C.bridge.indexOf("?") > -1 ? "&" : "?") + "_ts=" + Date.now() + "&" +
         Object.keys(params).map(function (k) {
           return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]);
         }).join("&") + "&cb=" + name;
@@ -100,6 +100,22 @@
         });
       }
       return cache.signals;
+    },
+
+    /* Fresh probes for the live-batch watcher. These bypass the cache on purpose. */
+    freshCounts: function () { return jsonp({ action: "counts" }); },
+    freshLeads: function (n) { return jsonp({ action: "get_sample_leads", n: n || 1 }); },
+    freshSignals: function (n) { return jsonp({ action: "get_sample_signals", n: n || 1 }); },
+    freshStorefront: function () { return jsonp({ action: "get_storefront" }); },
+
+    /* A short fingerprint of the current batch. Any change means new data. */
+    fingerprint: function (counts, leads, signals) {
+      function first(rows) {
+        var r = (rows && rows[0]) || {};
+        return String(r.channel || "") + "|" + String(r.handle || "") + "|" + String(r.subs || r.views || "");
+      }
+      return (counts ? counts.T2_leads + "/" + counts.T1_signals + "/" + counts.T3_full : "?") +
+        "#" + first(leads && leads.rows) + "#" + first(signals && signals.rows);
     },
 
     tierForHash: function (hash) { return jsonp({ action: "tier", h: hash }); },

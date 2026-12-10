@@ -17,5 +17,8 @@ window.CI_CONFIG = {
   checkout: { t1: "", t2: "", t3: "", sub: "" },
 
   previewRows: 10,
-  requestTimeoutMs: 12000
+  requestTimeoutMs: 12000,
+
+  /* How often the open page checks the sheet for a new batch, in ms (3 min). */
+  batchCheckMs: 180000
 };
