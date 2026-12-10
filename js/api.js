@@ -51,7 +51,7 @@
   window.CI = {
     config: C,
 
-    storefront: function () { return once("storefront", { action: "get_storefront" }); },
+    storefront: function () { return once("storefront", { action: "get_storefront" }).catch(function () { return jsonp({ action: "health" }); }); },
 
     sampleLeads: function (n) {
       if (!cache.leads) {
