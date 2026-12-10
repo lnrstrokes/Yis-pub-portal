@@ -27,7 +27,10 @@
         if (err) reject(err); else resolve(data);
       }
 
-      window[name] = function (data) { finish(null, data); };
+      window[name] = function (data) {
+        if (data && data.ok === false) finish(new Error(data.error || "bridge error"));
+        else finish(null, data);
+      };
       script.onerror = function () { finish(new Error("network")); };
       script.src = url;
       document.head.appendChild(script);
@@ -45,13 +48,41 @@
       if (has(data)) return data;
       return new Promise(function (r) { setTimeout(r, 900); })
         .then(function () { return jsonp(params); });
+    }).catch(function () {
+      return new Promise(function (r) { setTimeout(r, 900); })
+        .then(function () { return jsonp(params); });
     });
   }
 
   window.CI = {
     config: C,
 
-    storefront: function () { return once("storefront", { action: "get_storefront" }).catch(function () { return jsonp({ action: "health" }); }); },
+    counts: function () { return once("counts", { action: "counts" }); },
+
+    storefront: function () {
+      return once("storefront", { action: "get_storefront" }).then(function (s) {
+        return window.CI.counts().then(function (c) {
+          if (c && !s.plans) {
+            s = s || {};
+            s.total_leads = Number(c.T2_leads) || 0;
+            s.total_signals = Number(c.T1_signals) || 0;
+          } else if (c) {
+            if (!s.total_leads && c.T2_leads) s.total_leads = Number(c.T2_leads);
+            if (!s.total_signals && c.T1_signals) s.total_signals = Number(c.T1_signals);
+          }
+          return s;
+        }).catch(function () { return s; });
+      }).catch(function () {
+        return jsonp({ action: "health" }).then(function (h) {
+          return window.CI.counts().then(function (c) {
+            h = h || {};
+            h.total_leads = Number(c && c.T2_leads) || 0;
+            h.total_signals = Number(c && c.T1_signals) || 0;
+            return h;
+          }).catch(function () { return h; });
+        });
+      });
+    },
 
     sampleLeads: function (n) {
       if (!cache.leads) {
