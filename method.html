@@ -81,6 +81,7 @@
           <h2 id="rules">2. Rules, not models</h2>
           <p>Every column is produced by a written JavaScript rule. A rule takes the page text, applies a fixed test, and returns a value or a flag. There is no language model in the pipeline, so the same page gives the same result today and next month.</p>
           <p>This matters for checking our work: pick any row, open the channel page, and you can reproduce the value yourself.</p>
+          <p><strong>Scope.</strong> A batch does not represent the whole of YouTube. It covers only the videos and channels we audited for that batch. Videos and channels outside the audit are not in the file. The audited list grows with each batch, so later batches hold more rows and more value than earlier ones.</p>
 
           <h2 id="tagging">3. Tagging and review flags</h2>
           <p>Two columns are rule-made and can be wrong:</p>
@@ -104,6 +105,7 @@
             <li><strong>Subscriber counts are rounded by YouTube.</strong> Treat them as a size signal, not an exact figure.</li>
             <li><strong>Sponsor labels are evidence, not proof.</strong> A brand name on a page can come from an affiliate link, a giveaway or a past campaign. Use the flag to decide what needs a look.</li>
             <li><strong>Language coverage is English-first.</strong> Rules handle English page text best.</li>
+            <li><strong>Free sample types can be narrow.</strong> A free sample may hold only some types, for example only sponsored and affiliate rows, and no clean video row. The free sample does not show the full mix in the batch. Check the type count on the dataset page before you judge the batch.</li>
           </ul>
 
           <h2 id="compliance">6. Compliance</h2>

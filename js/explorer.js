@@ -1,4 +1,7 @@
-/* Dataset explorer: search, filter, sort, paginate the free sample rows. */
+/* Dataset explorer: search, filter, sort, paginate the free sample rows.
+   Signal rows use the live bridge field names:
+   channel, category, signal (brand), type, views, avgDaily, published, title, url.
+   The older names (video/niche/views-as-label) are still accepted as a fallback. */
 (function () {
   var C = window.CI, cfg = C.config || {};
   var PAGE = 5;
@@ -8,6 +11,7 @@
     tab: "leads",
     q: "",
     band: "",
+    type: "",
     sortKey: "subs",
     sortDir: "desc",
     page: 1,
@@ -16,7 +20,7 @@
     totalLeads: 0,
     totalSignals: 0,
     leadsHaveTags: false,
-    loaded: false
+    openKey: ""
   };
 
   var host = document.getElementById("tableHost");
@@ -27,12 +31,67 @@
   var countMeta = document.getElementById("countMeta");
   var lockHost = document.getElementById("lockHost");
   var bandSel = document.getElementById("band");
+  var typeSel = document.getElementById("typeSel");
+  var insightHost = document.getElementById("insightHost");
+
+  /* live type values -> plain words shown to buyers */
+  function typeLabel(t) {
+    var v = String(t || "").toLowerCase();
+    if (v.indexOf("sponsor") > -1) return "Sponsored";
+    if (v.indexOf("affiliate") > -1) return "Affiliate";
+    if (v.indexOf("clean") > -1 || v.indexOf("organic") > -1 || v.indexOf("unsponsored") > -1 || v.indexOf("none") > -1) return "Clean video";
+    return t ? String(t) : "Not labelled";
+  }
+  function typeKey(t) {
+    var v = String(t || "").toLowerCase();
+    if (v.indexOf("sponsor") > -1) return "sponsored";
+    if (v.indexOf("affiliate") > -1) return "affiliate";
+    if (v.indexOf("clean") > -1 || v.indexOf("organic") > -1 || v.indexOf("unsponsored") > -1 || v.indexOf("none") > -1) return "clean";
+    return "other";
+  }
+  function normSignal(r) {
+    r = r || {};
+    return {
+      channel: r.channel || "",
+      category: r.category || r.niche || r.video || "",
+      signal: r.signal || "",
+      type: r.type || "",
+      views: Number(r.views) || 0,
+      avgDaily: Number(r.avgDaily) || 0,
+      published: r.published || "",
+      title: r.title || "",
+      url: r.url || "",
+      handle: r.handle || ""
+    };
+  }
+  function normLead(r) {
+    r = r || {};
+    return { channel: r.channel || "", handle: r.handle || "", niche: r.niche || r.category || "", subs: Number(r.subs) || 0 };
+  }
+  function whenText(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "date not published";
+    return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+  }
+  function median(xs) {
+    if (!xs.length) return 0;
+    var s = xs.slice().sort(function (a, b) { return a - b; });
+    var m = Math.floor(s.length / 2);
+    return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2);
+  }
+  function isFlagged(r) {
+    var s = String(r.signal || "");
+    return /\[.*\]/.test(s) || /unattributed/i.test(s) || /needs (manual|review)/i.test(s);
+  }
+  function cleanSignal(r) {
+    return String(r.signal || "").replace(/\s*\[.*\]\s*$/, "").trim() || "Not named";
+  }
+  function isIndicTitle(t) { return /[\u0900-\u097F\u0980-\u09FF\u0B80-\u0BFF]/.test(String(t || "")); }
 
   function lockPanel(remaining, label) {
     if (!remaining) return "";
     return '<div class="locked">' +
-      '<span class="locked-ic" aria-hidden="true">' +
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V8a4 4 0 1 1 8 0v2.5" stroke="currentColor" stroke-width="1.6"/></svg></span>' +
+      '<span class="locked-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V8a4 4 0 1 1 8 0v2.5" stroke="currentColor" stroke-width="1.6"/></svg></span>' +
       '<div class="locked-tx"><b>' + C.int(remaining) + ' more ' + label + ' are in this batch</b>' +
       '<span>The full table, the change note and the method page come with a report.</span></div>' +
       '<a class="btn btn-primary btn-sm" href="pricing.html">Unlock the full batch</a>' +
@@ -42,22 +101,19 @@
   function currentRows() {
     var rows = state.tab === "leads" ? state.leads.slice() : state.signals.slice();
     var q = state.q.trim().toLowerCase();
-
     rows = rows.filter(function (r) {
       if (q) {
-        var hay = ((r.channel || "") + " " + (r.handle || "") + " " + (r.video || "") + " " + (r.niche || "")).toLowerCase();
+        var hay = ((r.channel || "") + " " + (r.handle || "") + " " + (r.category || "") + " " + (r.signal || "") + " " + (r.type || "") + " " + (r.title || "") + " " + (r.niche || "")).toLowerCase();
         if (hay.indexOf(q) === -1) return false;
       }
-      if (state.band && state.tab === "leads") {
-        if (C.band(r.subs) !== state.band) return false;
-      }
+      if (state.band && state.tab === "leads" && C.band(r.subs) !== state.band) return false;
+      if (state.type && state.tab === "signals" && typeKey(r.type) !== state.type) return false;
       return true;
     });
-
     var k = state.sortKey, dir = state.sortDir === "asc" ? 1 : -1;
     rows.sort(function (a, b) {
       var x = a[k], y = b[k];
-      if (k === "subs") return (Number(x) - Number(y)) * dir;
+      if (k === "subs" || k === "avgDaily" || k === "views") return ((Number(x) || 0) - (Number(y) || 0)) * dir;
       return String(x == null ? "" : x).localeCompare(String(y == null ? "" : y)) * dir;
     });
     return rows;
@@ -69,6 +125,56 @@
     return '<th scope="col"' + (numeric ? ' class="num"' : "") + ' aria-sort="' + aria + '">' +
       '<button type="button" data-sort="' + key + '">' + label +
       '<span class="caret" aria-hidden="true">' + (on ? (dir === "asc" ? "▲" : "▼") : "▾") + '</span></button></th>';
+  }
+
+  function typeChip(r) {
+    var k = typeKey(r.type), label = typeLabel(r.type);
+    var cls = k === "sponsored" ? "chip-warn" : k === "affiliate" ? "chip-accent" : k === "clean" ? "chip-good" : "";
+    return '<span class="chip ' + cls + '">' + C.esc(label) + '</span>';
+  }
+
+  function renderInsights() {
+    if (!insightHost) return;
+    var rows = state.signals;
+    if (!rows.length) { insightHost.innerHTML = ""; return; }
+    var cats = {}, types = { sponsored: 0, affiliate: 0, clean: 0, other: 0 }, flagged = 0, indic = 0;
+    var vels = [];
+    rows.forEach(function (r) {
+      var c = (r.category || "").trim(), key = typeKey(r.type);
+      if (c) cats[c] = (cats[c] || 0) + 1;
+      types[key] = (types[key] || 0) + 1;
+      if (isFlagged(r)) flagged++;
+      if (isIndicTitle(r.title)) indic++;
+      if (r.avgDaily) vels.push(r.avgDaily);
+    });
+    var catNames = Object.keys(cats);
+    var top = rows.slice().sort(function (a, b) { return b.avgDaily - a.avgDaily; })[0];
+    function card(title, line) {
+      return '<div class="card card-pad"><h4>' + title + '</h4><p class="small muted" style="margin-top:8px">' + line + '</p></div>';
+    }
+    var mixMissing = [];
+    if (!types.sponsored) mixMissing.push("sponsored");
+    if (!types.affiliate) mixMissing.push("affiliate");
+    if (!types.clean) mixMissing.push("clean video");
+    insightHost.innerHTML =
+      '<p class="small muted" style="margin-bottom:14px">These lines use only the <b>' + rows.length + ' free sample rows</b> on this page. They do not describe the full batch, and they do not describe all of YouTube. The full file covers the audited videos and channels in the batch only. The list grows with each batch.</p>' +
+      '<div class="grid-3">' +
+      card("What is in the free sample", catNames.length
+        ? rows.length + " rows, from " + catNames.length + (catNames.length === 1 ? " category" : " categories") + ": " + catNames.map(function (c) { return C.esc(c) + " (" + cats[c] + ")"; }).join(", ") + "."
+        : rows.length + " rows. No category is shown in the free sample.") +
+      card("Sponsored, affiliate or clean", types.sponsored + " sponsored, " + types.affiliate + " affiliate, " + types.clean + " clean video, " + types.other + " not labelled — in these " + rows.length + " rows." +
+        (mixMissing.length ? " No " + mixMissing.join(" or ") + " row is in this free sample yet." : "")) +
+      card("Typical views each day", vels.length
+        ? "The middle row gets about " + C.int(median(vels)) + " views each day. The fastest row gets " + C.int(Math.max.apply(null, vels)) + " views each day (" + C.esc(top.channel || "—") + ")."
+        : "No daily view figure is in the free sample.") +
+      card("Language in titles", indic
+        ? indic + " of " + rows.length + " sample titles use Hindi, Bengali or Tamil script. The batch is not English only."
+        : "No Hindi, Bengali or Tamil script titles are in these " + rows.length + " rows. That does not mean the full batch has none.") +
+      card("Rows that need a check", flagged
+        ? flagged + " of " + rows.length + " rows carry a review flag. We show the flag. We do not hide it."
+        : "No review flag is on these " + rows.length + " rows. Flags can still be on locked rows.") +
+      card("What this is not", "This is an audited list, not all of YouTube. Videos and channels outside the audit are not in the file. Each new batch adds to the list, so the list has growing, lasting value.") +
+      '</div>';
   }
 
   function render() {
@@ -83,8 +189,8 @@
       pager.hidden = true;
       var rb = document.getElementById("resetBtn");
       if (rb) rb.addEventListener("click", function () {
-        state.q = ""; state.band = ""; state.page = 1;
-        document.getElementById("q").value = ""; bandSel.value = "";
+        state.q = ""; state.band = ""; state.type = ""; state.page = 1;
+        document.getElementById("q").value = ""; bandSel.value = ""; if (typeSel) typeSel.value = "";
         render();
       });
       lockHost.innerHTML = "";
@@ -93,13 +199,11 @@
     }
 
     var head, body = "";
-
     if (state.tab === "leads") {
       head = "<tr>" + th("Channel", "channel", false, state.sortKey, state.sortDir) +
         th("Handle", "handle", false, state.sortKey, state.sortDir) +
         (state.leadsHaveTags ? th("Category", "niche", false, state.sortKey, state.sortDir) : "") +
         th("Subscribers", "subs", true, state.sortKey, state.sortDir) + "</tr>";
-
       body = slice.map(function (l) {
         var tag = (l.niche || "").trim();
         return "<tr>" +
@@ -111,35 +215,51 @@
       }).join("");
     } else {
       head = "<tr>" + th("Channel", "channel", false, state.sortKey, state.sortDir) +
-        th("Topic", "video", false, state.sortKey, state.sortDir) +
-        th("Signal", "views", false, state.sortKey, state.sortDir) +
-        "<th scope=\"col\">Status</th></tr>";
-
-      body = slice.map(function (v) {
-        var s = C.signal(v.views);
-        var chip = s.flagged
-          ? '<span class="chip chip-warn" title="' + C.esc(s.note || "Needs review") + '">Needs review</span>'
-          : '<span class="chip chip-good">Labelled</span>';
-        return "<tr>" +
-          '<td><span class="cell-strong">' + C.esc(v.channel || "—") + "</span></td>" +
-          '<td class="mono tiny">' + C.esc(v.video || "—") + "</td>" +
-          "<td>" + C.esc(s.label) + (s.note ? '<span class="cell-sub">' + C.esc(s.note) + "</span>" : "") + "</td>" +
-          "<td>" + chip + "</td></tr>";
+        th("Category", "category", false, state.sortKey, state.sortDir) +
+        th("Brand signal", "signal", false, state.sortKey, state.sortDir) +
+        th("Type", "type", false, state.sortKey, state.sortDir) +
+        th("Views / day", "avgDaily", true, state.sortKey, state.sortDir) + "</tr>";
+      body = slice.map(function (v, i) {
+        var key = String(v.channel) + "|" + String(v.avgDaily) + "|" + i;
+        var open = state.openKey === key;
+        var row = '<tr data-rowkey="' + C.esc(key) + '" tabindex="0" title="Tap for the video title and date">' +
+          '<td><span class="cell-strong">' + C.esc(v.channel || "—") + "</span>" +
+          (isFlagged(v) ? '<span class="cell-sub">Needs review</span>' : "") + "</td>" +
+          "<td>" + (v.category ? C.esc(v.category) : '<span class="dim">Not shown</span>') + "</td>" +
+          "<td>" + C.esc(cleanSignal(v)) + "</td>" +
+          "<td>" + typeChip(v) + "</td>" +
+          '<td class="num">' + C.num(v.avgDaily) + "</td></tr>";
+        if (open) {
+          row += '<tr><td colspan="5" style="background:var(--panel-3)">' +
+            '<p class="small"><b>Video:</b> ' + C.esc(v.title || "Title is not in the free sample") + "</p>" +
+            '<p class="tiny dim" style="margin-top:6px">Published ' + C.esc(whenText(v.published)) + " · " + C.int(v.views) + " views in total · tap again to close</p>" +
+            (v.url ? '<p style="margin-top:8px"><a class="btn btn-ghost btn-sm" href="' + C.esc(v.url) + '" target="_blank" rel="noopener">Open the video</a></p>' : "") +
+            "</td></tr>";
+        }
+        return row;
       }).join("");
     }
 
     host.innerHTML = '<table class="tbl-compact' + (state.tab === "leads" ? " tbl-leads" : "") + '"><caption>' +
-      (state.tab === "leads" ? "Channel rows from the current batch" : "Signal rows from the current batch") +
+      (state.tab === "leads" ? "Channel rows from the current batch" : "Signal rows from the current batch. Tap a row for the video title and date.") +
       '</caption><thead>' + head + "</thead><tbody>" + body + "</tbody></table>";
 
     host.querySelectorAll("[data-sort]").forEach(function (b) {
       b.addEventListener("click", function () {
         var key = b.getAttribute("data-sort");
         if (state.sortKey === key) state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
-        else { state.sortKey = key; state.sortDir = key === "subs" ? "desc" : "asc"; }
-        state.page = 1;
-        render();
+        else { state.sortKey = key; state.sortDir = (key === "subs" || key === "avgDaily" || key === "views") ? "desc" : "asc"; }
+        state.page = 1; render();
       });
+    });
+    host.querySelectorAll("[data-rowkey]").forEach(function (tr) {
+      function toggle() {
+        var k = tr.getAttribute("data-rowkey");
+        state.openKey = state.openKey === k ? "" : k;
+        render();
+      }
+      tr.addEventListener("click", toggle);
+      tr.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
     });
 
     pager.hidden = rows.length <= PAGE;
@@ -159,25 +279,23 @@
       if (!state.leadsHaveTags) parts.push("Category tags are still being added to this batch, so the column is hidden rather than shown empty.");
       parts.push("Subscriber counts are a snapshot taken on the batch date.");
     } else {
-      parts.push("Topic is the query that matched the row, not the video title. A row marked “Needs review” has an unclear or unattributed sponsor label.");
+      parts.push("Brand signal is the brand name found in public text. Type shows sponsored, affiliate or clean video. A row marked Needs review has an unclear brand label. This free sample is not the full batch.");
     }
     document.getElementById("dataNote").textContent = parts.join(" ");
   }
 
   function switchTab(tab) {
-    state.tab = tab;
-    state.page = 1;
-    state.sortKey = tab === "leads" ? "subs" : "channel";
-    state.sortDir = tab === "leads" ? "desc" : "asc";
+    state.tab = tab; state.page = 1; state.openKey = "";
+    state.sortKey = tab === "leads" ? "subs" : "avgDaily";
+    state.sortDir = "desc";
     document.querySelectorAll(".tabs [role=tab]").forEach(function (b) {
       b.setAttribute("aria-selected", String(b.getAttribute("data-tab") === tab));
     });
     document.getElementById("panel").setAttribute("aria-labelledby", "tab-" + tab);
-    bandSel.disabled = tab !== "leads";
-    bandSel.style.opacity = tab === "leads" ? "1" : ".45";
-    document.getElementById("q").placeholder = tab === "leads" ? "Search channel or handle" : "Search channel or topic";
-    note();
-    render();
+    bandSel.disabled = tab !== "leads"; bandSel.style.opacity = tab === "leads" ? "1" : ".45";
+    if (typeSel) { typeSel.disabled = tab !== "signals"; typeSel.style.opacity = tab === "signals" ? "1" : ".45"; }
+    document.getElementById("q").placeholder = tab === "leads" ? "Search channel or handle" : "Search channel, category or brand";
+    note(); render();
   }
 
   document.querySelectorAll(".tabs [role=tab]").forEach(function (b) {
@@ -188,24 +306,30 @@
   var qTimer;
   qEl.addEventListener("input", function () {
     clearTimeout(qTimer);
-    qTimer = setTimeout(function () {
-      state.q = qEl.value; state.page = 1; render();
-    }, 130);
+    qTimer = setTimeout(function () { state.q = qEl.value; state.page = 1; render(); }, 130);
   });
-  bandSel.addEventListener("change", function () {
-    state.band = bandSel.value; state.page = 1; render();
-  });
+  bandSel.addEventListener("change", function () { state.band = bandSel.value; state.page = 1; render(); });
+  if (typeSel) typeSel.addEventListener("change", function () { state.type = typeSel.value; state.page = 1; render(); });
   prev.addEventListener("click", function () { if (state.page > 1) { state.page--; render(); } });
   next.addEventListener("click", function () { state.page++; render(); });
 
-  /* load */
+  /* ?k=word and ?type=sponsored pre-fill the free sample. The bridge still
+     returns only the free rows, so this filters those rows on this page. */
+  var params = new URLSearchParams(location.search);
+  var kParam = params.get("k") || params.get("q") || "";
+  var startTab = params.get("tab") || params.get("t") || "";
+  if (kParam) { qEl.value = kParam; state.q = kParam; }
+  var typeParam = (params.get("type") || "").toLowerCase();
+  if (typeParam && typeSel && ["sponsored", "affiliate", "clean"].indexOf(typeParam) > -1) {
+    typeSel.value = typeParam; state.type = typeParam;
+  }
+
   var n = Math.max(cfg.previewRows || 10, 10);
   Promise.all([C.sampleLeads(n), C.sampleSignals(n), C.storefront().catch(function () { return {}; })])
     .then(function (out) {
-      var leads = Array.isArray(out[0] && out[0].rows) ? out[0].rows : [];
-      var signals = Array.isArray(out[1] && out[1].rows) ? out[1].rows : [];
-      state.leads = leads;
-      state.signals = signals;
+      var leads = (Array.isArray(out[0] && out[0].rows) ? out[0].rows : []).map(normLead);
+      var signals = (Array.isArray(out[1] && out[1].rows) ? out[1].rows : []).map(normSignal);
+      state.leads = leads; state.signals = signals;
       state.totalLeads = Number(out[0] && out[0].total) || leads.length;
       state.totalSignals = Number(out[1] && out[1].total) || signals.length;
       state.leadsHaveTags = leads.some(function (l) { return (l.niche || "").trim(); });
@@ -214,7 +338,6 @@
       var dateEl = document.getElementById("batchDate");
       if (store.batch_date) dateEl.textContent = "Batch " + store.batch_date;
       else if (store.batch_id) dateEl.textContent = "Batch " + store.batch_id;
-      else if (store.tagline) dateEl.textContent = "Live batch";
       else dateEl.textContent = "Current batch";
 
       if (!leads.length && !signals.length) {
@@ -223,16 +346,16 @@
           '<div class="locked-tx"><b>The next batch is being prepared</b>' +
           '<span>No rows are published for this batch yet. The tables fill as soon as a batch is released.</span></div>' +
           '<a class="btn btn-ghost btn-sm" href="method.html">How batches work</a></div>';
-        pager.hidden = true;
-        lockHost.innerHTML = "";
-        countMeta.textContent = "0 rows";
+        pager.hidden = true; lockHost.innerHTML = ""; countMeta.textContent = "0 rows";
         var chip = document.getElementById("batchState");
-        chip.textContent = "Batch in rebuild";
-        chip.parentElement.className = "chip chip-warn";
+        chip.textContent = "Batch in rebuild"; chip.parentElement.className = "chip chip-warn";
         document.getElementById("dataNote").textContent = "The batch is empty. Nothing is charged until a file exists.";
+        renderInsights();
         return;
       }
-      switchTab(leads.length ? "leads" : "signals");
+      switchTab(startTab === "signals" || typeParam || (kParam && !leads.length) ? "signals" : (leads.length ? "leads" : "signals"));
+      if (state.type) switchTab("signals");
+      renderInsights();
       C.log("explorer_view", state.tab);
     })
     .catch(function () {

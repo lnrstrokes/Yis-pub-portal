@@ -51,6 +51,7 @@
           <span class="eyebrow">Dataset explorer</span>
           <h1 style="font-size:clamp(32px,4.4vw,52px);margin-top:16px">Look at the rows first.</h1>
           <p class="lede" style="margin-top:16px">Ten free rows per table. Search, sort and page them here, then decide. No account, no email wall.</p>
+          <p class="small muted" style="margin-top:12px">This sample comes from the videos and channels we audited for this batch. It is not all of YouTube. The list grows with each batch, so it holds lasting value.</p>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <span class="chip chip-good"><i class="dot" aria-hidden="true"></i><span id="batchState">Batch live</span></span>
@@ -77,6 +78,12 @@
             <option value="10K–100K">10K – 100K</option>
             <option value="Under 10K">Under 10K</option>
           </select>
+          <select class="select" id="typeSel">
+            <option value="">All types</option>
+            <option value="sponsored">Sponsored</option>
+            <option value="affiliate">Affiliate</option>
+            <option value="clean">Clean video</option>
+          </select>
           <span class="ctrl-meta" id="countMeta">—</span>
         </div>
 
@@ -99,6 +106,8 @@
 
         <p class="form-note" id="dataNote"></p>
       </div>
+
+      <div id="insightHost" style="margin-top:28px"></div>
     </div>
   </section>
 
