@@ -3,7 +3,7 @@
    used when the bridge is unreachable. */
 window.CI_CONFIG = {
   /* Google Apps Script web app (Google Sheet bridge). */
-  bridge: "https://script.google.com/macros/s/AKfycbxOAPVZSCkFDYxDBacQ8iAXrwEhGilVh3JnYcDm6IfB1zsI9CN0IMN94FVBbhNpqJBPKQ/exec",
+  bridge: "https://script.google.com/macros/s/AKfycbwKWJSCBgOiGRXqfKQLBjbCzdk90zYtEEpxN_A1xXIdXPf8OU6WMDjSrhhArn6n6Yy9/exec",
 
   /* Public-facing default brand. The sheet value wins when it is present. */
   brand: "YouTube Intelligence Studio",
