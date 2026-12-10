@@ -245,6 +245,8 @@ th.num{text-align:right}
 .cmp th,.cmp td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}
 .cmp thead th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);background:var(--panel-3);position:static}
 .cmp td:not(:first-child),.cmp th:not(:first-child){text-align:center;width:19%}
+.tbl-wrap{overflow-x:auto;scroll-snap-type:x proximity}
+.cmp th:first-child,.cmp td:first-child{position:sticky;left:0;z-index:1;background:var(--panel-3)}
 .cmp tbody td:first-child{color:var(--muted)}
 .tick{color:var(--good);font-weight:600}
 .dash{color:var(--dim)}

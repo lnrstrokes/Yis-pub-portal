@@ -50,31 +50,12 @@
     showAll();
   }
 
-  /* count-up for [data-count] */
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function countUp(el) {
+  /* counters: show the final number at once. A count-up can freeze on
+     "0" on a slow phone, and the site must never look empty. */
+  document.querySelectorAll("[data-count]").forEach(function (el) {
     var target = Number(el.getAttribute("data-count")) || 0;
-    if (reduce || target > 1e7) { el.textContent = window.CI.int(target); return; }
-    var start = performance.now(), dur = 900;
-    function tick(now) {
-      var p = Math.min(1, (now - start) / dur);
-      var eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = window.CI.int(Math.round(target * eased));
-      if (p < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-  var counters = document.querySelectorAll("[data-count]");
-  if (counters.length && "IntersectionObserver" in window) {
-    var co = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { countUp(en.target); co.unobserve(en.target); }
-      });
-    }, { threshold: 0.4 });
-    counters.forEach(function (el) { co.observe(el); });
-  } else {
-    counters.forEach(countUp);
-  }
+    if (target) el.textContent = window.CI.int(target);
+  });
 
   /* toast */
   var toastTimer;
