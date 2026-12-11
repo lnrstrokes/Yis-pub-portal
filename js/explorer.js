@@ -34,20 +34,42 @@
   var typeSel = document.getElementById("typeSel");
   var insightHost = document.getElementById("insightHost");
 
-  /* live type values -> plain words shown to buyers */
-  function typeLabel(t) {
-    var v = String(t || "").toLowerCase();
-    if (v.indexOf("sponsor") > -1) return "Sponsored";
-    if (v.indexOf("affiliate") > -1) return "Affiliate";
-    if (v.indexOf("clean") > -1 || v.indexOf("organic") > -1 || v.indexOf("unsponsored") > -1 || v.indexOf("none") > -1) return "Clean video";
-    return t ? String(t) : "Not labelled";
-  }
+  /* live type values -> plain words shown to buyers.
+     The engine emits a fixed vocabulary (sponsored_video, ad_read, affiliate,
+     donation, unverified_commercial, unsponsored). Match the exact token FIRST.
+     A substring test is unsafe here: "unsponsored".indexOf("sponsor") === 2, so
+     every clean video was previously labelled "Sponsored" and every clean row
+     was counted in the sponsored bucket. */
+  var TYPE_MAP = {
+    sponsored_video: "sponsored",
+    ad_read: "sponsored",
+    affiliate: "affiliate",
+    unsponsored: "clean",
+    donation: "donation",
+    unverified_commercial: "unverified"
+  };
   function typeKey(t) {
-    var v = String(t || "").toLowerCase();
+    var v = String(t || "").trim().toLowerCase();
+    if (!v) return "other";
+    if (TYPE_MAP[v]) return TYPE_MAP[v];
+    /* Legacy / free-text values from older batches. Order matters: test the
+       negated forms before the positive ones. */
+    if (v.indexOf("unsponsor") > -1 || v.indexOf("non-sponsor") > -1 || v.indexOf("non sponsor") > -1) return "clean";
+    if (v.indexOf("unverified") > -1) return "unverified";
     if (v.indexOf("sponsor") > -1) return "sponsored";
     if (v.indexOf("affiliate") > -1) return "affiliate";
-    if (v.indexOf("clean") > -1 || v.indexOf("organic") > -1 || v.indexOf("unsponsored") > -1 || v.indexOf("none") > -1) return "clean";
+    if (v.indexOf("donation") > -1) return "donation";
+    if (v.indexOf("clean") > -1 || v.indexOf("organic") > -1 || v.indexOf("none") > -1) return "clean";
     return "other";
+  }
+  function typeLabel(t) {
+    var k = typeKey(t);
+    if (k === "sponsored") return "Sponsored";
+    if (k === "affiliate") return "Affiliate";
+    if (k === "clean") return "Clean video";
+    if (k === "unverified") return "Unverified commercial";
+    if (k === "donation") return "Donation";
+    return t ? String(t) : "Not labelled";
   }
   function normSignal(r) {
     r = r || {};
@@ -152,7 +174,7 @@
     if (!insightHost) return;
     var rows = state.signals;
     if (!rows.length) { insightHost.innerHTML = ""; return; }
-    var cats = {}, types = { sponsored: 0, affiliate: 0, clean: 0, other: 0 }, flagged = 0, indic = 0;
+    var cats = {}, types = { sponsored: 0, affiliate: 0, clean: 0, unverified: 0, donation: 0, other: 0 }, flagged = 0, indic = 0;
     var vels = [];
     rows.forEach(function (r) {
       var c = (r.category || "").trim(), key = typeKey(r.type);
@@ -177,7 +199,10 @@
       card("What is in the free sample", catNames.length
         ? rows.length + " rows, from " + catNames.length + (catNames.length === 1 ? " category" : " categories") + ": " + catNames.map(function (c) { return C.esc(c) + " (" + cats[c] + ")"; }).join(", ") + "."
         : rows.length + " rows. No category is shown in the free sample.") +
-      card("Sponsored, affiliate or clean", types.sponsored + " sponsored, " + types.affiliate + " affiliate, " + types.clean + " clean video, " + types.other + " not labelled — in these " + rows.length + " rows." +
+      card("Sponsored, affiliate or clean", types.sponsored + " sponsored, " + types.affiliate + " affiliate, " + types.clean + " clean video" +
+        (types.unverified ? ", " + types.unverified + " unverified commercial" : "") +
+        (types.donation ? ", " + types.donation + " donation" : "") +
+        ", " + types.other + " not labelled — in these " + rows.length + " rows." +
         (mixMissing.length ? " No " + mixMissing.join(" or ") + " row is in this free sample yet." : "")) +
       card("Typical views each day", vels.length
         ? "The middle row gets about " + C.int(median(vels)) + " views each day. The fastest row gets " + C.int(Math.max.apply(null, vels)) + " views each day (" + C.esc(top.channel || "—") + ")."
